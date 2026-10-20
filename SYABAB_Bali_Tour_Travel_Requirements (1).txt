@@ -1,0 +1,258 @@
+SYABAB
+BALI TOUR & TRAVEL
+BRD • FRD • UI/UX DESIGN SPECIFICATION
+AI UI GENERATOR PROMPT
+Dokumen kebutuhan website | Versi 1.0 | 11 Oktober 2026
+
+Tujuan dokumen
+Menjadi acuan bersama untuk desain UI website SYABAB Bali Tour & Travel, pembuatan prototipe melalui AI UI generator, dan implementasi lanjutan. Dokumen ini menggabungkan kebutuhan bisnis, perilaku antarmuka, data layanan dari dokumen client, dan keputusan desain yang telah disepakati.
+
+
+Daftar Isi
+* 1. Ringkasan Produk
+* 2. BRD — Business Requirements Document
+* 3. FRD — Functional Requirements Document
+* 4. Data Katalog dan Ketentuan Harga
+* 5. UI/UX Design Specification
+* 6. Batasan Scope dan Informasi yang Masih Dibutuhkan
+* 7. Prompt Final AI UI Generator
+
+
+1. Ringkasan Produk
+SYABAB Bali Tour & Travel adalah website katalog layanan rental kendaraan dan aktivitas wisata di Bali. Target utama adalah wisatawan berbahasa Arab dari Arab Saudi dan wilayah Timur Tengah. Website bertujuan mengenalkan layanan, menampilkan harga dalam Saudi Riyal (SAR), membangun kepercayaan, dan mengarahkan calon pelanggan ke WhatsApp untuk bertanya atau melanjutkan pemesanan.
+AspekKeputusanBahasaBahasa Arab sebagai bahasa utama, dengan opsi English.Arah layoutRTL (Right-to-Left) untuk bahasa Arab; pastikan bahasa Inggris menggunakan LTR.Mata uangSAR sebagai mata uang utama yang ditampilkan; harga IDR tidak ditampilkan di UI pelanggan.Kanal inquiryWhatsApp dengan pesan Arab yang telah terisi.Jenis websiteWebsite multi-page, katalog dan lead generation; bukan sistem booking otomatis.Identitas visualContemporary Arabian Elegance; hijau zamrud/hijau gelap, emas, ivory/off-white.Kontak WhatsApp sementara087777807592; untuk wa.me gunakan format internasional 6287777807592.PetaTampilkan titik Google Maps pada About Us atau bagian bawah website setelah tautan/alamat lokasi dikonfirmasi.
+2. BRD — Business Requirements Document
+2.1 Latar Belakang dan Tujuan
+Website menjadi etalase digital SYABAB untuk calon pelanggan internasional. Pengunjung harus dapat memahami jenis layanan, membandingkan kendaraan atau paket aktivitas, melihat harga dalam SAR, memperoleh sinyal kepercayaan melalui foto pelanggan asli, dan menghubungi bisnis tanpa alur pemesanan yang rumit.
+2.2 Tujuan Bisnis
+* Meningkatkan kepercayaan terhadap SYABAB melalui identitas visual yang konsisten, informasi layanan yang jelas, dan foto asli pemilik/perwakilan bersama pelanggan dengan izin yang sesuai.
+* Memudahkan wisatawan berbahasa Arab memahami katalog dan harga.
+* Mendorong inquiry melalui WhatsApp dengan konteks layanan yang telah dipilih.
+* Menyediakan website responsif yang dapat dikembangkan tanpa harus membangun backend pada tahap awal.
+2.3 Target Pengguna
+* Wisatawan berbahasa Arab dari Arab Saudi dan wilayah Timur Tengah.
+* Keluarga atau kelompok yang membutuhkan kendaraan privat di Bali.
+* Wisatawan yang tertarik pada rafting, ATV, dan water sports.
+* Pengguna mobile yang ingin cepat melihat harga dan menghubungi penyedia layanan.
+2.4 Ruang Lingkup
+Termasuk
+* Halaman Home, Car Rental, Tourism Activities, About Us, dan Contact Us.
+* Navigasi lengkap dan sticky navbar.
+* Language switcher Arabic/English; Arabic sebagai default.
+* Katalog 7 kendaraan dan kategori aktivitas beserta harga sesuai dokumen sumber.
+* WhatsApp CTA pada layanan dan floating WhatsApp button.
+* Pesan WhatsApp berbahasa Arab yang memuat nama layanan dan harga SAR.
+* Foto pelanggan asli sebagai trust section, dengan konten terverifikasi.
+* SEO dasar, desain responsif mobile-first, serta placeholder peta hingga lokasi terkonfirmasi.
+Tidak termasuk pada tahap awal
+* Pembayaran online, checkout, atau payment gateway.
+* Akun pengguna, autentikasi, dashboard admin, atau database reservasi.
+* Konfirmasi booking otomatis atau ketersediaan real-time.
+* Formulir inquiry pada Contact Us.
+* Testimoni, sertifikasi, penghargaan, statistik pelanggan, atau klaim layanan yang belum diberikan/terverifikasi.
+2.5 Indikator Keberhasilan
+* Pengunjung dapat menemukan harga dan kapasitas kendaraan dengan cepat.
+* Setiap layanan memiliki jalur WhatsApp yang jelas.
+* Seluruh halaman dapat digunakan pada mobile, tablet, dan desktop.
+* Tampilan Arabic RTL terbaca dengan baik dan pergantian ke English mengubah arah layout menjadi LTR.
+* Tidak ada harga atau ketentuan yang berubah dari sumber tanpa persetujuan client.
+3. FRD — Functional Requirements Document
+3.1 Struktur Halaman dan Konten
+HalamanKonten/PerilakuHomeHero destination-first; headline bertema “Discover the beauty of Bali”; CTA Explore Services dan WhatsApp; kolase foto client bersama pelanggan; 3 kendaraan unggulan; 3 kategori aktivitas; CTA kontak; footer.Car RentalKatalog grid cards, kendaraan dikelompokkan berdasarkan kategori, foto, nama, kapasitas, harga SAR, durasi pemakaian, informasi driver dan BBM, ketentuan overtime, tombol WhatsApp.Tourism ActivitiesSatu halaman dengan tiga bagian: Rafting & Flying Fox, ATV Adventure, Water Sports. Visual cards. Tingkatan harga per jumlah peserta ditampilkan dalam satu kartu. Navigasi kategori/anchor tanpa filter pencarian.About UsBrand introduction singkat, informasi layanan yang terverifikasi, dan titik/peta Google Maps setelah lokasi atau URL peta diberikan.Contact UsWhatsApp-first; deskripsi singkat, nomor bisnis, CTA WhatsApp. Tidak menggunakan formulir.FooterTautan navigasi, WhatsApp dan nomor kontak, copyright. Media sosial hanya jika akun resmi tersedia.
+3.2 Navigasi dan Bahasa
+* Sticky navbar dengan Home, Car Rental, Activities, About Us, Contact, language switcher, dan CTA WhatsApp.
+* Default bahasa Arab dengan RTL.
+* Opsi English dengan LTR. Seluruh label navigasi, CTA, judul, dan konten penting perlu memiliki padanan Inggris.
+* Navigasi mobile harus tetap mudah diakses dan tidak menutupi konten.
+3.3 Persyaratan WhatsApp
+* Tombol WhatsApp tersedia pada setiap kartu kendaraan dan paket aktivitas serta sebagai floating button.
+* Hanya tombol CTA pada kartu yang dapat diklik; area kartu lainnya tidak otomatis membuka WhatsApp.
+* WhatsApp membuka chat dengan pesan Arab yang sudah terisi.
+* Pesan minimal mencakup salam Arab, nama layanan, dan harga SAR. Jangan menambahkan data yang tidak dipilih sebagai bagian kebutuhan.
+* Nomor sementara yang diberikan: 087777807592. Format internasional untuk URL WhatsApp: 6287777807592. Ganti dengan nomor bisnis final jika sudah tersedia.
+* Gunakan URL wa.me dengan pesan yang di-URL-encode. Nomor telepon tidak boleh mengandung tanda plus, spasi, atau tanda baca di path wa.me.
+Contoh pesan WhatsApp Arab
+?????? ?????? ???? ?? ????????? ?? [??? ??????] ???? [?????] ???? ?????. ?? ???? ?????? ??????? ??????
+3.4 Perilaku Interaksi
+* CTA Explore Services mengarahkan pengunjung ke bagian layanan unggulan atau halaman layanan yang sesuai.
+* Kategori aktivitas memiliki navigasi anchor menuju bagian Rafting & Flying Fox, ATV Adventure, dan Water Sports.
+* Tombol dan kartu memiliki feedback hover/focus yang halus; animasi masuk section sederhana dan tidak mengganggu aksesibilitas.
+* Floating WhatsApp button tidak boleh menutupi harga, tombol kartu, atau konten penting pada layar kecil.
+* Peta hanya ditampilkan setelah alamat atau link Google Maps resmi diberikan; sebelum itu gunakan placeholder yang jelas dalam prototipe.
+3.5 SEO Dasar
+* Judul dan meta description yang sesuai untuk setiap halaman, dengan versi Arabic dan English.
+* Satu H1 utama per halaman dan hierarki heading yang terstruktur.
+* Alt text deskriptif untuk foto kendaraan, aktivitas, dan foto pelanggan.
+* URL halaman yang jelas dan konsisten.
+* Gunakan hanya informasi bisnis yang terverifikasi; jangan membuat alamat, ulasan, atau klaim bisnis fiktif.
+4. Data Katalog dan Ketentuan Harga
+Harga berikut diambil dari dokumen yang diberikan client. UI pelanggan menampilkan harga SAR sebagai mata uang utama.
+4.1 Car Rental
+KendaraanHargaKapasitasNew AvanzaSAR 1506 penumpangInnova RebornSAR 2156 penumpangHiace CommuterSAR 32515 penumpangHiace PremioSAR 40015 penumpangHiace Premio LuxurySAR 6508 penumpangAlphard TransformerSAR 7005 penumpangNew AlphardSAR 9005 penumpang
+* Durasi penggunaan: 8–10 jam.
+* Harga sudah termasuk mobil, driver, dan BBM.
+* Overtime: tambahan 10% dari harga mobil per hari untuk setiap jam tambahan, mengikuti dokumen sumber.
+4.2 Rafting dan Flying Fox — BMW Rafting
+LayananHargaDetail dari sumberRaftingSAR 150/orangPrivate boat; perjalanan 2 jam; termasuk makan, minum, handuk; harga minimum untuk 2 orang.Rafting grupSAR 125/orangHarga untuk kelompok 3–6 orang.Flying FoxSAR 65/orangDetail tambahan tidak disebutkan dalam dokumen.
+4.3 ATV Adventure — Kuber ATV
+PaketHarga tier pertamaHarga tier berikutnyaDetailSingle 1,5 jamSAR 200/orang; minimum 2 orangSAR 188/orang; kelompok 3–6 orang1 motor untuk 1 orang; termasuk makan, minum, sepatu boat.Single 1 jamSAR 188/orang; minimum 2 orangSAR 175/orang; kelompok 3–6 orang1 motor untuk 1 orang; termasuk makan, minum, sepatu boat.Tandem 1,5 jamSAR 250/orang; minimum 2 orangSAR 225/orang; dokumen menyebut minimum 2–6 orang1 motor untuk 2 orang; termasuk makan, minum, sepatu boat.Tandem 1 jamSAR 225/orang; minimum 2 orangSAR 213/orang; dokumen menyebut minimum 2–6 orang1 motor untuk 2 orang; termasuk makan, minum, sepatu boat.
+Catatan validasi harga ATV
+Untuk paket tandem, dokumen sumber menyebut “harga minimal untuk 2 orang” dan pada tier berikutnya “harga minimal untuk 2–6 orang”. Frasa ini ambigu. Pertahankan angka yang diberikan dan konfirmasi ketentuan final dengan client sebelum publikasi; jangan mengubahnya diam-diam.
+4.4 Water Sports — Tanjung Benoa
+PaketAktivitasHargaABanana Boat; Parasailing AdventureSAR 163/orangBParasailing Adventure; Flying Fish; Banana BoatSAR 163/orangCSnorkeling; Banana Boat; Flying FishSAR 138/orangDScuba Diving; Parasailing Adventure; Banana BoatSAR 200/orangERolling Donut; Parasailing Adventure; Flying FishSAR 175/orangFJet Ski; Parasailing Adventure; Rolling DonutSAR 175/orangGSea Walker; Banana Boat; Parasailing AdventureSAR 200/orangHSnorkeling; Glass Bottom Boat / Turtle IslandSAR 200/orangIJet Ski; Flying Fish; Banana BoatSAR 138/orangJBanana Boat; Flying Fish; Rolling DonutSAR 138/orang
+Dokumen sumber menyebut diskon untuk rafting dan water sports, tetapi tidak menjelaskan harga awal, masa berlaku, atau syarat promo. Karena itu, jangan menampilkan klaim diskon tertentu di UI tanpa konfirmasi tambahan.
+4.5 Ketentuan Penggunaan Data
+* Jangan menampilkan harga IDR pada UI utama kecuali client memintanya.
+* Jangan mengubah nama paket, harga, durasi, fasilitas, kapasitas, atau ketentuan jumlah peserta.
+* Jika informasi ambigu, tandai untuk konfirmasi dan jangan membuat asumsi.
+* Foto kendaraan dan aktivitas dapat dicari sebagai aset visual; gunakan gambar yang relevan dan tidak ber-watermark.
+5. UI/UX Design Specification
+5.1 Arah Visual
+ElemenSpesifikasiKonsepContemporary Arabian Elegance.LayoutHybrid: homepage image-led; halaman katalog berorientasi layanan/harga.KarakterBalanced premium; elegan, hangat, tidak terlalu eksklusif atau kaku.KepadatanSeimbang antara fotografi dan informasi.AnimasiMinimal; transisi halus dan animasi masuk section sederhana.PaletHijau zamrud/hijau gelap, emas, ivory/off-white, charcoal, dan warna netral.TipografiArabic-friendly seperti IBM Plex Sans Arabic, Tajawal, atau Cairo; pasangan Latin modern untuk English.OrnamenGeometri Arab halus sebagai aksen, bukan dekorasi berlebihan.
+5.2 Homepage Section Order
+1. Sticky navbar: logo SYABAB, Home, Car Rental, Activities, About Us, Contact, language switcher, WhatsApp CTA.
+2. Hero destination-first: foto utama keindahan Bali; headline Arab dengan makna “Discover the beauty of Bali”; CTA Explore Services dan WhatsApp.
+3. Trust section: kolase foto asli client bersama pelanggan, disertai copy singkat yang tidak membuat klaim tak terverifikasi.
+4. Featured car rental: 3 kendaraan unggulan yang ditautkan ke halaman Car Rental.
+5. Featured activities: 3 kategori aktivitas yang ditautkan ke bagian terkait di halaman Tourism Activities.
+6. CTA WhatsApp atau ajakan menghubungi SYABAB.
+7. Footer dengan navigasi, WhatsApp/nomor kontak, dan copyright.
+5.3 Car Rental UI
+* Grid cards; desktop dapat menggunakan tiga kolom, lalu menyesuaikan tablet/mobile.
+* Kendaraan dikelompokkan secara visual berdasarkan kategori yang mudah dipahami, misalnya family cars, vans/minibuses, dan premium vehicles. Kelompok ini merupakan presentasi UI, bukan perubahan data kendaraan.
+* Setiap kartu menampilkan foto, nama, kapasitas, harga SAR, durasi 8–10 jam, informasi mobil/driver/BBM, dan tombol WhatsApp.
+* Ketentuan overtime ditampilkan pada section informasi rental yang mudah ditemukan.
+* Tidak ada fitur booking otomatis, filter kompleks, atau formulir reservasi pada tahap ini.
+5.4 Tourism Activities UI
+* Satu halaman dengan anchor navigation untuk Rafting & Flying Fox, ATV Adventure, dan Water Sports.
+* Visual cards dengan foto relevan, nama paket, detail yang tersedia, harga SAR, serta tombol WhatsApp.
+* Untuk rafting dan ATV, semua tingkatan harga berdasarkan peserta ditempatkan pada kartu yang sama.
+* Water Sports: 3 kolom desktop, 2 kolom tablet, dan 1 kolom mobile.
+* Tidak menggunakan filter pencarian atau rentang harga pada versi awal.
+5.5 About Us, Contact, dan Footer
+* About Us menggunakan pendekatan brand introduction singkat, bukan cerita perusahaan yang belum terverifikasi.
+* Sediakan slot Google Maps di About Us atau bagian paling bawah website. Sebelum alamat/tautan lokasi resmi diterima, gunakan placeholder dan jangan tampilkan pin fiktif.
+* Contact Us berorientasi WhatsApp, tanpa formulir.
+* Footer menampilkan tautan navigasi, WhatsApp dan nomor kontak, serta copyright.
+* Language switcher memberi opsi Arabic/English; pastikan arah layout berganti sesuai bahasa.
+5.6 Responsivitas dan Aksesibilitas
+* Mobile-first; pastikan CTA dapat dijangkau dengan nyaman pada layar kecil.
+* RTL untuk Arabic dan LTR untuk English.
+* Floating WhatsApp tidak menutupi konten atau tombol penting.
+* Teks memiliki kontras yang baik, ukuran tap target memadai, dan fokus keyboard terlihat.
+* Gunakan alt text deskriptif; jangan memasukkan teks penting hanya ke dalam gambar.
+* Animasi harus ringan dan tidak menghalangi pengguna yang memilih reduced motion.
+6. Batasan Scope dan Informasi yang Masih Dibutuhkan
+Informasi berikut tidak menghalangi pembuatan rancangan UI, tetapi perlu dilengkapi sebelum website dipublikasikan.
+ItemStatus / tindakanNomor WhatsAppNomor sementara sudah diberikan: 087777807592. Konfirmasi apakah akan tetap menjadi nomor publik bisnis atau diganti dengan nomor resmi.Lokasi Google MapsBelum tersedia. Minta alamat atau link Google Maps resmi dari client sebelum menampilkan peta aktif.Foto client bersama pelangganAset akan disediakan client; pastikan izin penggunaan publik telah diperoleh.LogoGunakan logo SYABAB yang telah disiapkan; jangan mengganti identitas tanpa persetujuan.Foto kendaraan dan aktivitasAkan dicari untuk desain. Pastikan gambar sesuai layanan dan hak penggunaannya layak.Bahasa InggrisPerlu konten English yang sepadan dengan Arabic; jangan biarkan teks placeholder tercampur di versi publik.Ketentuan tandem ATVKonfirmasi interpretasi rentang jumlah peserta pada dua tier harga.Promo/diskonKonfirmasi syarat dan masa berlaku jika ingin menampilkan klaim diskon yang ada di dokumen sumber.
+6.1 Asumsi yang Tidak Boleh Dibuat
+* Jangan mengarang alamat, lokasi pin, email, akun media sosial, jam operasional, testimonial, sertifikasi, atau statistik pelanggan.
+* Jangan mengasumsikan bahwa harga termasuk pajak, tiket tambahan, antar-jemput, atau fasilitas lain yang tidak tercantum.
+* Jangan mengubah harga atau syarat jumlah peserta demi membuat tampilan terlihat lebih rapi.
+* Jangan menyiratkan bahwa inquiry WhatsApp berarti booking sudah terkonfirmasi.
+7. Prompt Final AI UI Generator
+Salin prompt di bawah ke AI UI generator pilihan Anda. Prompt berfokus pada high-fidelity UI design, bukan pembangunan backend.
+Project: SYABAB Bali Tour & Travel — High-Fidelity Multi-Page UI Design
+Design a polished, premium, Arabic-first multi-page website UI for SYABAB Bali Tour & Travel, a Bali-based car rental and tourism activity service targeting Saudi Arabian and Middle Eastern travelers.
+IMPORTANT SCOPE:
+This is a UI design task. Prioritize visual design, page composition, reusable components, Arabic RTL, responsive layouts, realistic content, and interaction prototypes. Do not build a backend, database, authentication, payment gateway, automatic booking system, or admin dashboard.
+BRAND AND ART DIRECTION
+- Brand: SYABAB Bali Tour & Travel. Preserve the supplied SYABAB logo; do not invent a replacement.
+- Concept: Contemporary Arabian Elegance.
+- Visual style: balanced premium, warm, refined, professional, and approachable.
+- Palette: emerald/deep green, refined gold, warm ivory/off-white, charcoal, and restrained neutrals.
+- Typography: Arabic-friendly font such as IBM Plex Sans Arabic, Tajawal, or Cairo; pair with a clean Latin font for English.
+- Use subtle Arabic geometric accents only where appropriate. Avoid excessive ornamentation, gradients, heavy animations, and generic travel templates.
+- Layout strategy: hybrid. The homepage is image-led; service pages prioritize clear catalog information and prices.
+- Content density: balanced.
+- Animation: minimal, with subtle transitions and simple section entrance effects.
+LANGUAGE AND RTL
+- Arabic is the default language, with a language switcher for English.
+- Arabic pages must use RTL throughout. English pages must use LTR.
+- Localize navigation, headings, buttons, section labels, and service content in Arabic and English.
+- Show SAR as the primary currency. Do not show IDR prices in the customer-facing UI.
+- Keep mixed-language product names and prices legible.
+PAGES AND NAVIGATION
+Create five pages:
+1. Home
+2. Car Rental
+3. Tourism Activities
+4. About Us
+5. Contact Us
+Use a sticky navbar with Home, Car Rental, Activities, About Us, Contact, language switcher, and a clear WhatsApp CTA. Include a mobile navigation pattern that works naturally in RTL.
+HOME PAGE ORDER
+1. Destination-first hero featuring beautiful Bali scenery. Use a strong Arabic headline whose meaning is “Discover the beauty of Bali.” Include two CTAs: Explore Services and WhatsApp.
+2. Trust section directly after the hero. Use a collage of real photos supplied by the client showing the client/business representative with customers. Pair with concise, factual Arabic copy. Do not invent reviews, customer counts, awards, or claims.
+3. Featured car rental section showing three vehicles with links to the full Car Rental page.
+4. Featured activities section showing three categories: Rafting & Flying Fox, ATV Adventure, and Water Sports.
+5. A clear WhatsApp contact CTA.
+6. Footer with navigation, WhatsApp/contact number, and copyright.
+CAR RENTAL PAGE
+Use a responsive grid of vehicle cards grouped visually by vehicle category. Each card should include a suitable vehicle photo, name, passenger capacity, price in SAR, rental duration, included services, and an explicit WhatsApp inquiry button. Only the button should be clickable; do not make the entire card open WhatsApp.
+Exact source data:
+- New Avanza — SAR 150 — 6 passengers.
+- Innova Reborn — SAR 215 — 6 passengers.
+- Hiace Commuter — SAR 325 — 15 passengers.
+- Hiace Premio — SAR 400 — 15 passengers.
+- Hiace Premio Luxury — SAR 650 — 8 passengers.
+- Alphard Transformer — SAR 700 — 5 passengers.
+- New Alphard — SAR 900 — 5 passengers.
+Rental conditions:
+- Usage duration: 8–10 hours.
+- Price includes vehicle, driver, and fuel.
+- Overtime: 10% of the daily vehicle price per additional hour.
+Do not invent other inclusions, exclusions, or conditions.
+TOURISM ACTIVITIES PAGE
+Create one page with three clearly separated sections and anchor navigation:
+A. Rafting & Flying Fox — BMW Rafting.
+Rafting: private boat, 2 hours, includes meals, drinks, and towels. SAR 150/person for the minimum 2-person booking; SAR 125/person for groups of 3–6.
+Flying Fox: SAR 65/person.
+B. ATV Adventure — Kuber ATV.
+All packages include meals, drinks, and boat shoes.
+Single ATV 1.5 hours: one motorbike for one person; SAR 200/person for the minimum 2-person booking; SAR 188/person for groups of 3–6.
+Single ATV 1 hour: one motorbike for one person; SAR 188/person for the minimum 2-person booking; SAR 175/person for groups of 3–6.
+Tandem ATV 1.5 hours: one motorbike for two people; SAR 250/person at the stated minimum 2-person booking; SAR 225/person for the source-stated 2–6-person tier.
+Tandem ATV 1 hour: one motorbike for two people; SAR 225/person at the stated minimum 2-person booking; SAR 213/person for the source-stated 2–6-person tier.
+Preserve these figures. The source wording for tandem group tiers is ambiguous; do not silently reinterpret it.
+C. Water Sports — Tanjung Benoa.
+Create ten visual package cards. Use a responsive grid of 3 columns on desktop, 2 on tablet, and 1 on mobile. Each card includes relevant imagery, activities, SAR price/person, and WhatsApp CTA.
+- Package A: Banana Boat; Parasailing Adventure — SAR 163/person.
+- Package B: Parasailing Adventure; Flying Fish; Banana Boat — SAR 163/person.
+- Package C: Snorkeling; Banana Boat; Flying Fish — SAR 138/person.
+- Package D: Scuba Diving; Parasailing Adventure; Banana Boat — SAR 200/person.
+- Package E: Rolling Donut; Parasailing Adventure; Flying Fish — SAR 175/person.
+- Package F: Jet Ski; Parasailing Adventure; Rolling Donut — SAR 175/person.
+- Package G: Sea Walker; Banana Boat; Parasailing Adventure — SAR 200/person.
+- Package H: Snorkeling; Glass Bottom Boat / Turtle Island — SAR 200/person.
+- Package I: Jet Ski; Flying Fish; Banana Boat — SAR 138/person.
+- Package J: Banana Boat; Flying Fish; Rolling Donut — SAR 138/person.
+Use visual cards. For rafting and ATV, display all participant price tiers within the same card. Do not add filters or search controls; category anchor navigation is sufficient. Do not invent durations or inclusions not present in the source.
+ABOUT US
+Use a concise brand-introduction layout with relevant Bali imagery and verified business information only. Include a reserved Google Maps section or location block near the About Us content or near the bottom of the site. The client has not yet supplied the exact address or Maps URL, so show a clearly labeled placeholder in the design and do not invent a location pin.
+CONTACT US
+WhatsApp-first, with a short Arabic introduction, contact number placeholder, and prominent WhatsApp CTA. Do not include a contact form.
+WHATSAPP INTERACTIONS
+- Add explicit WhatsApp buttons to every vehicle/activity card and a small floating WhatsApp button.
+- Clicking a CTA opens WhatsApp with a prefilled Arabic message containing the selected service name and displayed SAR price, with a polite greeting.
+- Use a configurable phone number. Temporary supplied number: 087777807592; for a wa.me link use international digits 6287777807592, without the leading zero.
+- Use URL-encoded message text.
+- Do not imply that a WhatsApp inquiry automatically confirms a booking.
+- Floating button must not obscure content or pricing on mobile.
+FOOTER
+Include navigation links, WhatsApp/contact number, and copyright. Show social media only if official account details are provided.
+RESPONSIVE DESIGN AND ACCESSIBILITY
+- Mobile-first design, then adapt to tablet and desktop.
+- Ensure Arabic RTL and English LTR behavior.
+- Readable typography, sufficient contrast, accessible button sizes, visible focus states, descriptive alt text, and no horizontal overflow.
+- Use subtle hover/focus transitions and simple section entrance animations. Avoid excessive parallax.
+- Maintain consistent card, button, spacing, and heading systems across all pages.
+SEO BASICS
+Include page-specific titles, meta descriptions in Arabic and English, semantic heading hierarchy, descriptive image alt text, and clear page URLs.
+DATA INTEGRITY
+Do not alter any supplied prices, capacities, durations, activity names, inclusions, or group conditions. Do not invent addresses, social profiles, opening hours, testimonials, certifications, awards, or customer statistics. Mark missing information as placeholders. Do not show IDR in the customer-facing interface.
+EXPECTED OUTPUT
+A cohesive, high-fidelity multi-page website UI suitable for client review and later developer implementation. Focus on visual polish, strong Arabic RTL, premium travel photography, trustworthy presentation, accurate pricing, and clear WhatsApp conversion paths. Do not implement backend features.
+Lampiran: Ringkasan Keputusan Tahap 1–6
+TahapKeputusan final1 — VisualContemporary Arabian Elegance; Hybrid; Balanced premium; konten seimbang; animasi minimal.2 — StrukturHome, Car Rental, Tourism Activities, About Us, Contact Us; navbar lengkap.3 — HomepageHero destination-first; pesan Discover the beauty of Bali; CTA Explore Services + WhatsApp; kolase foto pelanggan; 3 kendaraan dan 3 kategori aktivitas unggulan.4A — Car RentalGrid cards; detail seimbang; pengelompokan kategori kendaraan.4B — ActivitiesVisual cards; tier harga dalam satu kartu; water sports grid 3/2/1; tanpa filter, navigasi anchor.5 — InteraksiWhatsApp prefilled Arabic dengan nama layanan + harga SAR; tombol per kartu + floating button; hanya CTA kartu yang clickable; sticky navbar; mobile-first; animasi halus; nomor sementara dicatat.6 — PendukungAbout Us brand introduction; Contact WhatsApp-first tanpa formulir; footer navigasi, WhatsApp, copyright; Arabic + English; foto pelanggan asli dan informasi terverifikasi; SEO dasar; placeholder Google Maps.
+SYABAB Bali Tour & Travel | Requirements v1.0  •  Page 1
+
