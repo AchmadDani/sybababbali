@@ -7,7 +7,7 @@ import { POPULAR_TOURS, PopularTourItem } from "@/data/popularTours";
 
 export function PopularToursCarousel() {
   const { locale, dir, t } = useLocale();
-  const [activeIndex, setActiveIndex] = useState(2); // start with middle item (index 2)
+  const [activeIndex, setActiveIndex] = useState(2);
 
   const total = POPULAR_TOURS.length;
 
@@ -19,31 +19,51 @@ export function PopularToursCarousel() {
     setActiveIndex((prev) => (prev === total - 1 ? 0 : prev + 1));
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      if (dir === "rtl") handleNext();
+      else handlePrev();
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      if (dir === "rtl") handlePrev();
+      else handleNext();
+    }
+  };
+
   return (
     <section
       id="popular-tours"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={locale === "ar" ? "أبرز خدمات شباب بالي" : "SYABAB Bali Service Highlights"}
       className="py-20 lg:py-28 bg-[#FFFFFF] overflow-hidden scroll-mt-20"
-      aria-label="Popular Tours Carousel"
     >
       <div className="max-w-[1280px] mx-auto px-5 md:px-8 lg:px-12 text-center mb-12">
-        {/* Section Title with Playfair Serif Italic Accent */}
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium text-[#15262E] tracking-tight leading-tight">
           {t("section_popular_tours_1")}{" "}
-          <span className="font-accent italic font-normal text-[#15262E]">
+          <span
+            className={
+              locale === "en"
+                ? "font-accent italic font-normal text-[#15262E]"
+                : "font-bold text-[#15262E]"
+            }
+          >
             {t("section_popular_tours_accent")}
           </span>
           <br />
-          <span className="font-medium">
-            {t("section_popular_tours_2")}
-          </span>
+          <span className="font-medium">{t("section_popular_tours_2")}</span>
         </h2>
       </div>
 
       {/* 5-Card Curved Carousel Container */}
-      <div className="relative max-w-[1400px] mx-auto px-4 overflow-hidden">
+      <div
+        tabIndex={0}
+        onKeyDown={handleKeyDown}
+        className="relative max-w-[1400px] mx-auto px-4 overflow-hidden focus-visible:outline-2 focus-visible:outline-[#15262E]"
+      >
         <div className="flex items-center justify-center min-h-[460px] sm:min-h-[500px] relative">
           {POPULAR_TOURS.map((item: PopularTourItem, index: number) => {
-            // Calculate distance relative to active index
             let diff = index - activeIndex;
             if (diff > total / 2) diff -= total;
             if (diff < -total / 2) diff += total;
@@ -52,7 +72,6 @@ export function PopularToursCarousel() {
             const isNear = Math.abs(diff) === 1;
             const isFar = Math.abs(diff) === 2;
 
-            // In RTL, flip horizontal direction
             const directionMultiplier = dir === "rtl" ? -1 : 1;
             const translateX = diff * 210 * directionMultiplier;
 
@@ -82,6 +101,12 @@ export function PopularToursCarousel() {
             const category = locale === "ar" ? item.categoryAr : item.categoryEn;
             const duration = locale === "ar" ? item.durationAr : item.durationEn;
             const capacity = locale === "ar" ? item.capacityAr : item.capacityEn;
+            const topBadge =
+              item.priceSar !== undefined
+                ? `${t("carousel_from_sar")} ${item.priceSar} ${t("cars_sar")}`
+                : locale === "ar"
+                  ? item.badgeAr
+                  : item.badgeEn;
 
             return (
               <div
@@ -93,10 +118,11 @@ export function PopularToursCarousel() {
                   zIndex,
                 }}
                 className={`absolute w-[270px] sm:w-[310px] h-[390px] sm:h-[440px] rounded-3xl overflow-hidden cursor-pointer transition-all duration-500 ease-out select-none shadow-[0_16px_36px_rgba(21,38,46,0.14)] ${
-                  isCenter ? "ring-2 ring-white/80 shadow-[0_20px_48px_rgba(11,20,25,0.24)]" : ""
+                  isCenter
+                    ? "ring-2 ring-white/80 shadow-[0_20px_48px_rgba(11,20,25,0.24)]"
+                    : ""
                 }`}
               >
-                {/* Full Card Image */}
                 <Image
                   src={item.image}
                   alt={title}
@@ -106,15 +132,14 @@ export function PopularToursCarousel() {
                   loading="lazy"
                 />
 
-                {/* Dark gradient from bottom */}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0B1419] via-[#0B1419]/40 to-transparent" />
 
-                {/* Top Corner Price Badge */}
-                <div className="absolute top-4 end-4 z-10 bg-white/95 text-[#15262E] text-xs font-bold px-3 py-1.5 rounded-full shadow-sm backdrop-blur-xs tabular-nums">
-                  {t("carousel_from_sar")} {item.priceSar} {t("cars_sar")}
-                </div>
+                {topBadge && (
+                  <div className="absolute top-4 end-4 z-10 bg-white/95 text-[#15262E] text-xs font-bold px-3 py-1.5 rounded-full shadow-sm backdrop-blur-xs tabular-nums">
+                    {topBadge}
+                  </div>
+                )}
 
-                {/* Card Bottom Content */}
                 <div className="absolute bottom-0 inset-x-0 p-5 text-white flex flex-col justify-end">
                   <div className="text-[11px] font-semibold uppercase tracking-wider text-white/80 mb-1">
                     {category}
@@ -123,7 +148,6 @@ export function PopularToursCarousel() {
                     {title}
                   </h3>
 
-                  {/* Meta Chips */}
                   <div className="flex flex-wrap items-center gap-2 mb-4">
                     <span className="text-[11px] font-medium bg-white/20 text-white px-2.5 py-1 rounded-full backdrop-blur-xs">
                       {duration}
@@ -133,7 +157,6 @@ export function PopularToursCarousel() {
                     </span>
                   </div>
 
-                  {/* Explore Pill Button */}
                   <a
                     href={item.anchorHref}
                     className="w-full inline-flex items-center justify-center bg-white hover:bg-slate-100 text-[#15262E] font-semibold text-xs py-2.5 rounded-full shadow-xs transition-colors"
@@ -147,12 +170,12 @@ export function PopularToursCarousel() {
         </div>
       </div>
 
-      {/* Carousel Navigation Controls matching reference image */}
+      {/* Carousel Navigation Controls */}
       <div className="flex items-center justify-center gap-4 mt-8">
         <button
           type="button"
           onClick={handlePrev}
-          aria-label="Previous tour"
+          aria-label={t("cars_prev_media")}
           className="w-12 h-12 rounded-full border border-[#E6E2DA] hover:border-[#15262E] hover:bg-slate-50 text-[#15262E] flex items-center justify-center transition-colors cursor-pointer"
         >
           <svg
@@ -160,6 +183,7 @@ export function PopularToursCarousel() {
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
+            aria-hidden="true"
           >
             <path
               strokeLinecap="round"
@@ -180,7 +204,7 @@ export function PopularToursCarousel() {
         <button
           type="button"
           onClick={handleNext}
-          aria-label="Next tour"
+          aria-label={t("cars_next_media")}
           className="w-12 h-12 rounded-full border border-[#E6E2DA] hover:border-[#15262E] hover:bg-slate-50 text-[#15262E] flex items-center justify-center transition-colors cursor-pointer"
         >
           <svg
@@ -188,6 +212,7 @@ export function PopularToursCarousel() {
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
+            aria-hidden="true"
           >
             <path
               strokeLinecap="round"

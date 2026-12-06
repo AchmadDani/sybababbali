@@ -1,6 +1,7 @@
 export interface CustomerStoryItem {
   id: string;
   image: string;
+  gallery?: string[];
   titleEn: string;
   titleAr: string;
   descEn: string;
@@ -11,6 +12,10 @@ export const CUSTOMER_STORIES: CustomerStoryItem[] = [
   {
     id: "story-1",
     image: "/images/testimonials/story-1.jpg",
+    gallery: [
+      "/images/testimonials/story-1.jpg",
+      "/images/testimonials/story-1-b.jpg",
+    ],
     titleEn: "Airport Meet & Warm Welcome",
     titleAr: "استقبال وترحيب المطار",
     descEn: "Personal welcome and airport pickup for guests arriving at Ngurah Rai International Airport, Bali.",

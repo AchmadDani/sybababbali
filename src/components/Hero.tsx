@@ -33,7 +33,13 @@ export function Hero() {
         <div className="max-w-3xl mb-6">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-white leading-[1.15]">
             {t("hero_headline_1")}{" "}
-            <span className="font-accent italic font-normal text-white">
+            <span
+              className={
+                locale === "en"
+                  ? "font-accent italic font-normal text-white"
+                  : "font-bold text-white"
+              }
+            >
               {t("hero_headline_accent")}
             </span>
             <br />

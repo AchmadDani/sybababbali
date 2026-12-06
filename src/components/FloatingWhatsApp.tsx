@@ -19,8 +19,12 @@ export function FloatingWhatsApp() {
         href={waUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Contact SYABAB Bali on WhatsApp"
-        className="flex items-center gap-2.5 bg-[#25D366] hover:bg-[#20ba59] text-[#10252B] p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-[0_12px_32px_rgba(16,37,43,0.2)] transition-transform duration-150 hover:scale-105 focus-visible:outline-2 focus-visible:outline-[#1262B8]"
+        aria-label={
+          locale === "ar"
+            ? "تواصل مع شباب بالي عبر واتساب"
+            : "Contact SYABAB Bali on WhatsApp"
+        }
+        className="flex items-center gap-2.5 bg-[#25D366] hover:bg-[#20ba59] text-[#15262E] p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-[0_12px_32px_rgba(21,38,46,0.2)] transition-transform duration-150 hover:scale-105 focus-visible:outline-2 focus-visible:outline-[#15262E]"
       >
         <svg
           className="w-6 h-6 shrink-0"

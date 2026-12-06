@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale } from "@/context/LocaleContext";
-import { SITE_CONFIG, createGeneralWhatsAppUrl } from "@/config/site";
+import { SITE_CONFIG } from "@/config/site";
 
 export function Header() {
   const { locale, toggleLocale, t } = useLocale();
@@ -18,8 +18,6 @@ export function Header() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const generalWaUrl = createGeneralWhatsAppUrl(locale);
 
   return (
     <header

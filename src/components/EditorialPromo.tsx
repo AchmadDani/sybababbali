@@ -13,16 +13,36 @@ export function EditorialPromo() {
     <section className="py-20 lg:py-28 bg-[#FAF7F2] border-t border-[#E6E2DA]">
       <div className="max-w-[1280px] mx-auto px-5 md:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-          {/* Photo Column */}
-          <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-[0_6px_20px_rgba(21,38,46,0.08)] border border-[#E6E2DA]">
-            <Image
-              src="/images/hero/hero-bali.jpg"
-              alt="Bali coastal landscape and luxury travel"
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-              loading="lazy"
-            />
+          {/* Photo Collage Column */}
+          <div className="grid grid-cols-2 gap-4 sm:gap-5 items-start">
+            <div className="relative aspect-[3/4] rounded-3xl overflow-hidden shadow-[0_6px_20px_rgba(21,38,46,0.08)] border border-[#E6E2DA]">
+              <Image
+                src="/images/editorial/arab-coffee-bali.jpg"
+                alt={
+                  locale === "ar"
+                    ? "قهوة عربية وتمور مع إطلالة استوائية في بالي"
+                    : "Arabic coffee and dates served poolside in tropical Bali"
+                }
+                fill
+                sizes="(max-width: 1024px) 50vw, 25vw"
+                className="object-cover"
+                loading="lazy"
+              />
+            </div>
+            <div className="relative aspect-[3/4] rounded-3xl overflow-hidden shadow-[0_6px_20px_rgba(21,38,46,0.08)] border border-[#E6E2DA] mt-6 sm:mt-10">
+              <Image
+                src="/images/editorial/kintamani-terrace.jpg"
+                alt={
+                  locale === "ar"
+                    ? "إطلالة جبل باتور في كينتاماني بالي"
+                    : "Mount Batur terrace cafe view in Kintamani Bali"
+                }
+                fill
+                sizes="(max-width: 1024px) 50vw, 25vw"
+                className="object-cover"
+                loading="lazy"
+              />
+            </div>
           </div>
 
           {/* Text and Action Column */}

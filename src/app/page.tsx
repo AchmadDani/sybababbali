@@ -3,9 +3,9 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { FeaturedCars } from "@/components/FeaturedCars";
 import { FeaturedActivities } from "@/components/FeaturedActivities";
+import { TourRoutesSection } from "@/components/TourRoutesSection";
 import { PopularToursCarousel } from "@/components/PopularToursCarousel";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
-import { EditorialPromo } from "@/components/EditorialPromo";
 import { AboutSection } from "@/components/AboutSection";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
@@ -20,8 +20,8 @@ export default function HomePage() {
         <PopularToursCarousel />
         <FeaturedCars />
         <FeaturedActivities />
+        <TourRoutesSection />
         <TestimonialsSection />
-        <EditorialPromo />
         <AboutSection />
         <ContactSection />
       </main>

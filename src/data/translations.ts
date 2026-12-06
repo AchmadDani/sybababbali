@@ -6,6 +6,7 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     nav_home: "الرئيسية",
     nav_cars: "تأجير السيارات",
     nav_activities: "الأنشطة والمغامرات",
+    nav_tours: "مسارات الجولات",
     nav_about: "من نحن",
     nav_contact: "اتصل بنا",
     nav_cta_wa: "واتساب",
@@ -34,6 +35,12 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     cars_included_note: "السعر يشمل: السيارة، السائق الخاص، والوقود",
     cars_overtime_note:
       "الساعات الإضافية: 10% من سعر السيارة اليومي لكل ساعة إضافية.",
+    cars_spec_duration_label: "مدة الاستخدام",
+    cars_spec_duration_val: "8–10 ساعات يومياً",
+    cars_spec_included_label: "السعر يشمل",
+    cars_spec_included_val: "السيارة، السائق الخاص، والوقود",
+    cars_spec_overtime_label: "الساعات الإضافية",
+    cars_spec_overtime_val: "10% لكل ساعة إضافية",
     cars_passengers: "ركاب",
     cars_sar: "ريال",
     cars_book_now: "احجز الآن",
@@ -45,6 +52,17 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     cars_overtime_short: "إضافي 10%/ساعة",
     cars_book_wa: "حجز عبر واتساب",
     cars_cta_fleet: "استكشف أسطولنا",
+    cars_photos_count: "صور",
+    cars_video_badge: "فيديو",
+    cars_open_gallery: "الصور والفيديو",
+    cars_close_gallery: "إغلاق المعرض",
+    cars_prev_media: "السابق",
+    cars_next_media: "التالي",
+    cars_video_label: "فيديو المقصورة",
+    cars_view_details: "عرض التفاصيل",
+    cars_badge_family: "عائلية MPV",
+    cars_badge_van: "فان سياحي",
+    cars_badge_premium: "فاخرة VIP",
 
     // Section 2: Tourism Activities
     label_activities: "الأنشطة السياحية",
@@ -56,10 +74,14 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     activities_tab_rafting: "التجديف وفلاينج فوكس",
     activities_tab_atv: "دبابات ATV",
     activities_tab_watersport: "الرياضات المائية",
+    badge_rafting: "تجديف النهر",
+    badge_flying_fox: "فلاينج فوكس",
     activities_per_person: "للشخص",
     activities_book_now: "احجز الآن",
     watersport_title: "الرياضات المائية: تانجونج بينوا",
     watersport_note: "باقات تشمل سترة النجاة والمعدات ومدرباً معتمداً",
+    watersport_filter_all: "جميع الباقات",
+    watersport_rides_unit: "أنشطة",
     package_prefix: "باقة",
     activity_rafting_title: "تجديف النهر: BMW Rafting",
     activity_flying_fox_title: "فلاينج فوكس: تحليق الحبل المعلق",
@@ -121,7 +143,22 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     section_popular_tours_2: "طلباً في بالي",
     carousel_view_more: "عرض كامل الأسطول",
     carousel_from_sar: "تبدأ من",
-    carousel_explore_btn: "احجز الآن",
+    carousel_explore_btn: "استكشف",
+
+    // Tour Routes by Region
+    tours_title_1: "مسارات جولات بالي",
+    tours_title_accent: "حسب المنطقة.",
+    tours_subtitle:
+      "اختر المنطقة المناسبة لخطتك اليومية مع سائق خاص (8 إلى 10 ساعات) ونسق المحطات التي تفضلها.",
+    tours_stops_label: "وجهة مقترحة",
+    tours_itinerary_heading: "أبرز المعالم والأنشطة في المسار",
+    tours_daily_limit_label: "حد أقصى 5 وجهات يومياً",
+    tours_daily_limit_note:
+      "يمكن اختيار حتى 5 وجهات لجولة اليوم الواحد (8–10 ساعات)، حيث لا يكفي الوقت لزيارة جميع الأماكن المذكورة.",
+    tours_car_note: "متاح مع أي سيارة خاصة (8–10 ساعات، شامل السائق والوقود)",
+    tours_view_cars: "اختر السيارة",
+    tours_view_price: "الأسعار",
+    tours_cta_wa: "استفسر عن هذا المسار عبر واتساب",
 
     // Testimonials / Customer Stories
     label_testimonials: "قصص وتجارب الضيوف",
@@ -174,6 +211,7 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     nav_home: "Home",
     nav_cars: "Car Rental",
     nav_activities: "Activities",
+    nav_tours: "Tour Routes",
     nav_about: "About Us",
     nav_contact: "Contact",
     nav_cta_wa: "WhatsApp",
@@ -202,6 +240,12 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     cars_included_note: "Price includes: vehicle, private driver, and fuel",
     cars_overtime_note:
       "Overtime rate: 10% of daily vehicle price per additional hour.",
+    cars_spec_duration_label: "Duration",
+    cars_spec_duration_val: "8–10 Hours / Day",
+    cars_spec_included_label: "Included",
+    cars_spec_included_val: "Vehicle, Private Driver & Fuel",
+    cars_spec_overtime_label: "Overtime",
+    cars_spec_overtime_val: "10% / Additional Hour",
     cars_passengers: "passengers",
     cars_sar: "SAR",
     cars_book_now: "Book Now",
@@ -213,6 +257,17 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     cars_overtime_short: "Overtime 10%/hr",
     cars_book_wa: "Inquire via WhatsApp",
     cars_cta_fleet: "Explore Our Fleet",
+    cars_photos_count: "Photos",
+    cars_video_badge: "Video",
+    cars_open_gallery: "Photos & Video",
+    cars_close_gallery: "Close gallery",
+    cars_prev_media: "Previous",
+    cars_next_media: "Next",
+    cars_video_label: "Cabin Video",
+    cars_view_details: "View Details",
+    cars_badge_family: "Family MPV",
+    cars_badge_van: "Touring Van",
+    cars_badge_premium: "VIP Luxury",
 
     // Section 2: Tourism Activities
     label_activities: "TOURISM ACTIVITIES",
@@ -224,10 +279,14 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     activities_tab_rafting: "Rafting & Flying Fox",
     activities_tab_atv: "ATV Adventure",
     activities_tab_watersport: "Water Sports",
-    activities_per_person: "per person",
+    badge_rafting: "Rafting",
+    badge_flying_fox: "Flying Fox",
+    activities_per_person: "person",
     activities_book_now: "Book Now",
     watersport_title: "Water Sports: Tanjung Benoa",
     watersport_note: "Packages include life vest, gear, and certified guide",
+    watersport_filter_all: "All Packages",
+    watersport_rides_unit: "Rides",
     package_prefix: "Package",
     activity_rafting_title: "BMW River Rafting",
     activity_flying_fox_title: "Flying Fox Zipline",
@@ -289,7 +348,22 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     section_popular_tours_2: "& Activities",
     carousel_view_more: "View Full Fleet",
     carousel_from_sar: "From",
-    carousel_explore_btn: "Book Now",
+    carousel_explore_btn: "Explore",
+
+    // Tour Routes by Region
+    tours_title_1: "Bali Tour Routes",
+    tours_title_accent: "by Region.",
+    tours_subtitle:
+      "Explore curated stops across five Bali regions for your 8–10 hour private chauffeur day.",
+    tours_stops_label: "Suggested Stops",
+    tours_itinerary_heading: "Highlights & Stops in This Area",
+    tours_daily_limit_label: "Max 5 stops / day",
+    tours_daily_limit_note:
+      "Choose up to 5 places for a 1-day tour (8–10 hours), as time doesn't allow visiting every stop on the list.",
+    tours_car_note: "Pair with any private car rental (8–10 hours, driver & fuel included)",
+    tours_view_cars: "View Cars",
+    tours_view_price: "Pricing",
+    tours_cta_wa: "Ask About This Route on WhatsApp",
 
     // Testimonials / Customer Stories
     label_testimonials: "GUEST STORIES",
@@ -309,7 +383,7 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     promo_text_1:
       "Whether you are heading north to the water temples and rice terraces of Bedugul or south to the beaches of Nusa Dua and Uluwatu, your private driver takes care of the road.",
     promo_text_2:
-      "Combine your daily car hire with discounted tickets for river rafting, quad biking, or water sports. Send us your dates and passenger count to confirm your booking.",
+      "Combine your daily car hire with river rafting, quad biking, or water sports at clear SAR rates. Send us your dates and passenger count to confirm your plans.",
     promo_cta: "Consult via WhatsApp",
 
     // About Us (Footer Area)

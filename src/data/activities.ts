@@ -8,6 +8,7 @@ export interface ActivityItem {
   titleKey: string;
   category: "rafting" | "atv" | "watersport";
   image: string;
+  gallery?: string[];
   includesKeys: string[];
   pricing: TierPrice[];
 }
@@ -17,7 +18,7 @@ export const ACTIVITIES_DATA: ActivityItem[] = [
     id: "bmw-rafting",
     titleKey: "activity_rafting_title",
     category: "rafting",
-    image: "/images/activities/rafting.jpg",
+    image: "/images/activities/rafting.webp",
     includesKeys: [
       "inc_private_boat",
       "inc_2_hours",
@@ -33,7 +34,7 @@ export const ACTIVITIES_DATA: ActivityItem[] = [
     id: "bmw-flying-fox",
     titleKey: "activity_flying_fox_title",
     category: "rafting",
-    image: "/images/activities/flying-fox.jpg",
+    image: "/images/activities/flying-fox.webp",
     includesKeys: ["inc_safety_gear", "inc_instructor"],
     pricing: [{ labelKey: "tier_per_person", priceSar: 65 }],
   },
@@ -41,7 +42,11 @@ export const ACTIVITIES_DATA: ActivityItem[] = [
     id: "atv-single-1-5",
     titleKey: "activity_atv_single_15_title",
     category: "atv",
-    image: "/images/activities/atv.jpg",
+    image: "/images/activities/atv.webp",
+    gallery: [
+      "/images/activities/atv.webp",
+      "/images/activities/atv-trail.webp",
+    ],
     includesKeys: ["inc_single_bike", "inc_meal_drink", "inc_boots"],
     pricing: [
       { labelKey: "tier_min_2", priceSar: 200 },
@@ -52,7 +57,11 @@ export const ACTIVITIES_DATA: ActivityItem[] = [
     id: "atv-single-1",
     titleKey: "activity_atv_single_1_title",
     category: "atv",
-    image: "/images/activities/atv.jpg",
+    image: "/images/activities/atv.webp",
+    gallery: [
+      "/images/activities/atv.webp",
+      "/images/activities/atv-trail.webp",
+    ],
     includesKeys: ["inc_single_bike", "inc_meal_drink", "inc_boots"],
     pricing: [
       { labelKey: "tier_min_2", priceSar: 188 },
@@ -63,7 +72,11 @@ export const ACTIVITIES_DATA: ActivityItem[] = [
     id: "atv-tandem-1-5",
     titleKey: "activity_atv_tandem_15_title",
     category: "atv",
-    image: "/images/activities/atv.jpg",
+    image: "/images/activities/atv.webp",
+    gallery: [
+      "/images/activities/atv.webp",
+      "/images/activities/atv-trail.webp",
+    ],
     includesKeys: ["inc_tandem_bike", "inc_meal_drink", "inc_boots"],
     pricing: [
       { labelKey: "tier_min_2", priceSar: 250 },
@@ -74,7 +87,11 @@ export const ACTIVITIES_DATA: ActivityItem[] = [
     id: "atv-tandem-1",
     titleKey: "activity_atv_tandem_1_title",
     category: "atv",
-    image: "/images/activities/atv.jpg",
+    image: "/images/activities/atv.webp",
+    gallery: [
+      "/images/activities/atv.webp",
+      "/images/activities/atv-trail.webp",
+    ],
     includesKeys: ["inc_tandem_bike", "inc_meal_drink", "inc_boots"],
     pricing: [
       { labelKey: "tier_min_2", priceSar: 225 },

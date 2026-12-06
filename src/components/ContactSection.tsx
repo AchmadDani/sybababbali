@@ -9,27 +9,24 @@ export function ContactSection() {
   const waUrl = createGeneralWhatsAppUrl(locale);
 
   return (
-    <section id="contact" className="py-20 lg:py-28 bg-[#FAF7F2] border-t border-[#E6E2DA] scroll-mt-20">
+    <section id="contact" className="py-20 lg:py-28 bg-[#FFFFFF] border-t border-[#E6E2DA] scroll-mt-20">
       <div className="max-w-[1280px] mx-auto px-5 md:px-8 lg:px-12 text-center">
         <div className="max-w-2xl mx-auto">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium text-[#15262E] mb-4 tracking-tight">
             {t("contact_title_1")}{" "}
-            <span className="font-accent italic font-normal text-[#15262E]">
+            <span
+              className={
+                locale === "en"
+                  ? "font-accent italic font-normal text-[#15262E]"
+                  : "font-bold text-[#15262E]"
+              }
+            >
               {t("contact_title_accent")}
             </span>
           </h2>
           <p className="text-base sm:text-lg text-[#5E6B73] mb-8 leading-relaxed">
             {t("contact_subtitle")}
           </p>
-
-          <div className="inline-flex flex-col sm:flex-row items-center justify-center gap-4 p-6 bg-white rounded-3xl border border-[#E6E2DA] shadow-sm mb-8">
-            <div className="text-sm sm:text-base font-semibold text-[#15262E]">
-              <span className="text-[#5E6B73] me-2">{t("contact_phone_label")}</span>
-              <span className="tabular-nums font-mono text-[#15262E] text-base sm:text-lg">
-                +62 877-7780-7592
-              </span>
-            </div>
-          </div>
 
           <div>
             <a
