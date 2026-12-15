@@ -4,11 +4,12 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { useLocale } from "@/context/LocaleContext";
 import { CUSTOMER_STORIES, CustomerStoryItem } from "@/data/testimonials";
+import { Locale } from "@/config/site";
 
 interface StoryCardProps {
   item: CustomerStoryItem;
   index: number;
-  locale: "ar" | "en";
+  locale: Locale;
 }
 
 function StoryCard({ item, index, locale }: StoryCardProps) {
@@ -28,8 +29,18 @@ function StoryCard({ item, index, locale }: StoryCardProps) {
     return () => window.clearInterval(timer);
   }, [hasMultiplePhotos, isPaused, photos.length]);
 
-  const title = locale === "ar" ? item.titleAr : item.titleEn;
-  const desc = locale === "ar" ? item.descAr : item.descEn;
+  const title =
+    locale === "ar"
+      ? item.titleAr
+      : locale === "id"
+        ? item.titleId
+        : item.titleEn;
+  const desc =
+    locale === "ar"
+      ? item.descAr
+      : locale === "id"
+        ? item.descId
+        : item.descEn;
 
   return (
     <div
@@ -102,7 +113,7 @@ export function TestimonialsSection() {
             {t("section_testi_1")}{" "}
             <span
               className={
-                locale === "en"
+                locale !== "ar"
                   ? "font-accent italic font-normal text-[#15262E]"
                   : "font-bold text-[#15262E]"
               }

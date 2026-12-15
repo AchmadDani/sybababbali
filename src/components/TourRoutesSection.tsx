@@ -16,9 +16,18 @@ export function TourRoutesSection() {
     TOUR_ROUTES_DATA.find((area) => area.id === activeAreaId) ??
     TOUR_ROUTES_DATA[0];
 
-  const areaName = locale === "ar" ? activeArea.nameAr : activeArea.nameEn;
+  const areaName =
+    locale === "ar"
+      ? activeArea.nameAr
+      : locale === "id"
+        ? activeArea.nameId
+        : activeArea.nameEn;
   const areaTagline =
-    locale === "ar" ? activeArea.taglineAr : activeArea.taglineEn;
+    locale === "ar"
+      ? activeArea.taglineAr
+      : locale === "id"
+        ? activeArea.taglineId
+        : activeArea.taglineEn;
   const waUrl = createTourWhatsAppUrl(areaName, locale);
 
   return (
@@ -33,7 +42,7 @@ export function TourRoutesSection() {
             {t("tours_title_1")}{" "}
             <span
               className={
-                locale === "en"
+                locale !== "ar"
                   ? "font-accent italic font-normal text-[#15262E]"
                   : "font-bold text-[#15262E]"
               }
@@ -54,7 +63,12 @@ export function TourRoutesSection() {
         >
           {TOUR_ROUTES_DATA.map((area) => {
             const isActive = area.id === activeArea.id;
-            const label = locale === "ar" ? area.nameAr : area.nameEn;
+            const label =
+              locale === "ar"
+                ? area.nameAr
+                : locale === "id"
+                  ? area.nameId
+                  : area.nameEn;
 
             return (
               <button
@@ -156,7 +170,12 @@ export function TourRoutesSection() {
 
               <ol className="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
                 {activeArea.spots.map((spot, index) => {
-                  const spotName = locale === "ar" ? spot.nameAr : spot.nameEn;
+                  const spotName =
+                    locale === "ar"
+                      ? spot.nameAr
+                      : locale === "id"
+                        ? spot.nameId
+                        : spot.nameEn;
                   const stepNumber = String(index + 1).padStart(2, "0");
 
                   return (

@@ -22,7 +22,9 @@ export function AboutSection() {
                 alt={
                   locale === "ar"
                     ? "قهوة عربية وتمور مع إطلالة استوائية في بالي"
-                    : "Arabic coffee and dates served poolside in tropical Bali"
+                    : locale === "id"
+                      ? "Sajian kopi Arab dan kurma di tepi kolam tropis Bali"
+                      : "Arabic coffee and dates served poolside in tropical Bali"
                 }
                 fill
                 sizes="(max-width: 1024px) 50vw, 22vw"
@@ -36,7 +38,9 @@ export function AboutSection() {
                 alt={
                   locale === "ar"
                     ? "إطلالة جبل باتور في كينتاماني بالي"
-                    : "Mount Batur terrace cafe view in Kintamani Bali"
+                    : locale === "id"
+                      ? "Pemandangan teras kafe Gunung Batur di Kintamani Bali"
+                      : "Mount Batur terrace cafe view in Kintamani Bali"
                 }
                 fill
                 sizes="(max-width: 1024px) 50vw, 22vw"
@@ -52,7 +56,7 @@ export function AboutSection() {
               {t("about_title_1")}{" "}
               <span
                 className={
-                  locale === "en"
+                  locale !== "ar"
                     ? "font-accent italic font-normal text-[#15262E]"
                     : "font-bold text-[#15262E]"
                 }

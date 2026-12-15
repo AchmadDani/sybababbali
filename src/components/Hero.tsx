@@ -35,7 +35,7 @@ export function Hero() {
             {t("hero_headline_1")}{" "}
             <span
               className={
-                locale === "en"
+                locale !== "ar"
                   ? "font-accent italic font-normal text-white"
                   : "font-bold text-white"
               }

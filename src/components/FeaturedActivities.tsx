@@ -9,11 +9,13 @@ import {
   ActivityItem,
   WatersportPackage,
 } from "@/data/activities";
-import { createWhatsAppUrl } from "@/config/site";
+import { createWhatsAppUrl, Locale } from "@/config/site";
 
 interface ActivityPricingCardProps {
   act: ActivityItem;
-  locale: "ar" | "en";
+  locale: Locale;
+  idrToUsdRate: number;
+  formatCurrency: (priceSar: number, priceIdr: number) => string;
   t: (key: string) => string;
   variant: "wide" | "compact";
   badgeLabel?: string;
@@ -22,6 +24,8 @@ interface ActivityPricingCardProps {
 function ActivityPricingCard({
   act,
   locale,
+  idrToUsdRate,
+  formatCurrency,
   t,
   variant,
   badgeLabel,
@@ -45,14 +49,27 @@ function ActivityPricingCard({
 
   const displayTitle = t(act.titleKey);
   const hasMultipleTiers = act.pricing.length > 1;
-  const lowestPrice = Math.min(...act.pricing.map((p) => p.priceSar));
+  const lowestTier = act.pricing.reduce((min, curr) =>
+    curr.priceSar < min.priceSar ? curr : min
+  );
   const selectedTier = act.pricing[selectedTierIndex] ?? act.pricing[0];
   const selectedPrice = selectedTier?.priceSar ?? 0;
+  const selectedPriceIdr = selectedTier?.priceIdr ?? 0;
 
   const waServiceName = hasMultipleTiers
     ? `${displayTitle} (${t(selectedTier.labelKey)})`
     : displayTitle;
-  const waUrl = createWhatsAppUrl(waServiceName, selectedPrice, locale);
+  const waUrl = createWhatsAppUrl(
+    waServiceName,
+    selectedPrice,
+    locale,
+    selectedPriceIdr,
+    idrToUsdRate
+  );
+  const headlinePriceText = hasMultipleTiers
+    ? formatCurrency(lowestTier.priceSar, lowestTier.priceIdr)
+    : formatCurrency(selectedPrice, selectedPriceIdr);
+  const selectedPriceText = formatCurrency(selectedPrice, selectedPriceIdr);
 
   const isWide = variant === "wide";
 
@@ -137,14 +154,11 @@ function ActivityPricingCard({
               )}
               <div className="flex items-baseline justify-end gap-1">
                 <span
-                  className={`font-bold text-[#15262E] tabular-nums leading-none ${
-                    isWide ? "text-xl" : "text-lg"
+                  className={`font-bold text-[#15262E] tabular-nums leading-none whitespace-nowrap ${
+                    isWide ? "text-xl" : "text-base sm:text-lg"
                   }`}
                 >
-                  {hasMultipleTiers ? lowestPrice : selectedPrice}
-                </span>
-                <span className="text-xs font-bold text-[#15262E]">
-                  {t("cars_sar")}
+                  {headlinePriceText}
                 </span>
               </div>
               <div className="text-[11px] text-[#5E6B73] mt-0.5">
@@ -212,8 +226,8 @@ function ActivityPricingCard({
                       </span>
                     </span>
 
-                    <span className="shrink-0 text-xs font-bold text-[#15262E] tabular-nums">
-                      {tier.priceSar} {t("cars_sar")}
+                    <span className="shrink-0 text-xs font-bold text-[#15262E] tabular-nums whitespace-nowrap">
+                      {formatCurrency(tier.priceSar, tier.priceIdr)}
                     </span>
                   </button>
                 );
@@ -232,8 +246,8 @@ function ActivityPricingCard({
           }`}
         >
           <span>{t("activities_book_now")}</span>
-          <span className="text-[#E6E2DA] font-bold tabular-nums">
-            · {selectedPrice} {t("cars_sar")}
+          <span className="text-[#E6E2DA] font-bold tabular-nums whitespace-nowrap">
+            · {selectedPriceText}
           </span>
         </a>
       </div>
@@ -242,7 +256,7 @@ function ActivityPricingCard({
 }
 
 export function FeaturedActivities() {
-  const { locale, t } = useLocale();
+  const { locale, idrToUsdRate, t, formatCurrency } = useLocale();
   const [activeWsPrice, setActiveWsPrice] = useState<number | "all">("all");
 
   const raftingActivities = ACTIVITIES_DATA.filter(
@@ -270,7 +284,7 @@ export function FeaturedActivities() {
             {t("activities_title_1")}{" "}
             <span
               className={
-                locale === "en"
+                locale !== "ar"
                   ? "font-accent italic font-normal text-[#15262E]"
                   : "font-bold text-[#15262E]"
               }
@@ -313,6 +327,8 @@ export function FeaturedActivities() {
                 key={act.id}
                 act={act}
                 locale={locale}
+                idrToUsdRate={idrToUsdRate}
+                formatCurrency={formatCurrency}
                 t={t}
                 variant="wide"
                 badgeLabel={
@@ -339,6 +355,8 @@ export function FeaturedActivities() {
                 key={act.id}
                 act={act}
                 locale={locale}
+                idrToUsdRate={idrToUsdRate}
+                formatCurrency={formatCurrency}
                 t={t}
                 variant="compact"
               />
@@ -430,9 +448,11 @@ export function FeaturedActivities() {
             </button>
 
             {wsPriceTiers.map((price) => {
-              const count = WATERSPORT_PACKAGES.filter(
+              const matchingPkgs = WATERSPORT_PACKAGES.filter(
                 (pkg) => pkg.priceSar === price
-              ).length;
+              );
+              const count = matchingPkgs.length;
+              const sampleIdr = matchingPkgs[0]?.priceIdr ?? 0;
               const isSelected = activeWsPrice === price;
 
               return (
@@ -446,9 +466,7 @@ export function FeaturedActivities() {
                       : "bg-white text-[#15262E] border border-[#E6E2DA] hover:border-[#15262E]"
                   }`}
                 >
-                  <span>
-                    {price} {t("cars_sar")}
-                  </span>
+                  <span>{formatCurrency(price, sampleIdr)}</span>
                   <span
                     className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
                       isSelected
@@ -468,7 +486,11 @@ export function FeaturedActivities() {
             {filteredWatersports.map((pkg: WatersportPackage) => {
               const packageName = `${t("package_prefix")} ${pkg.packageLetter}`;
               const activitiesText =
-                locale === "ar" ? pkg.activitiesAr : pkg.activitiesEn;
+                locale === "ar"
+                  ? pkg.activitiesAr
+                  : locale === "id"
+                    ? pkg.activitiesId
+                    : pkg.activitiesEn;
               const activityItems = activitiesText
                 .split(" + ")
                 .map((s) => s.trim())
@@ -476,7 +498,9 @@ export function FeaturedActivities() {
               const waUrl = createWhatsAppUrl(
                 `${packageName}: ${activitiesText}`,
                 pkg.priceSar,
-                locale
+                locale,
+                pkg.priceIdr,
+                idrToUsdRate
               );
 
               return (
@@ -505,11 +529,8 @@ export function FeaturedActivities() {
 
                     <div className="text-end shrink-0">
                       <div className="flex items-baseline justify-end gap-1">
-                        <span className="text-xl sm:text-2xl font-bold text-[#15262E] tabular-nums leading-none">
-                          {pkg.priceSar}
-                        </span>
-                        <span className="text-xs font-bold text-[#15262E]">
-                          {t("cars_sar")}
+                        <span className="text-xl sm:text-2xl font-bold text-[#15262E] tabular-nums leading-none whitespace-nowrap">
+                          {formatCurrency(pkg.priceSar, pkg.priceIdr)}
                         </span>
                       </div>
                       <span className="text-[11px] text-[#5E6B73]">

@@ -30,7 +30,9 @@ export function Footer() {
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-sm font-normal">
               {locale === "ar"
                 ? "خدمات تأجير سيارات خاصة مع سائق وجولات سياحية ومغامرات ترفيهية متكاملة في جزيرة بالي."
-                : "Private car rental with chauffeur and curated island tours in Bali tailored for international guests."}
+                : locale === "id"
+                  ? "Layanan sewa mobil privat dengan supir dan paket wisata aktivitas seru di Pulau Bali."
+                  : "Private car rental with chauffeur and curated island tours in Bali tailored for international guests."}
             </p>
           </div>
 
@@ -61,7 +63,9 @@ export function Footer() {
             <p className="text-xs sm:text-sm text-slate-300 mb-4">
               {locale === "ar"
                 ? "للحجز والاستفسار الفوري، تواصل معنا عبر واتساب مباشرة:"
-                : "For inquiries and instant bookings, contact our team via WhatsApp:"}
+                : locale === "id"
+                  ? "Untuk pertanyaan dan pemesanan cepat, hubungi tim kami langsung via WhatsApp:"
+                  : "For inquiries and instant bookings, contact our team via WhatsApp:"}
             </p>
             <a
               href={waUrl}

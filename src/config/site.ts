@@ -1,9 +1,13 @@
+export type Locale = "ar" | "en" | "id";
+
+export const DEFAULT_IDR_TO_USD_RATE = 1 / 18000;
+
 export const SITE_CONFIG = {
   name: "SYABAB Bali Tour & Travel",
   whatsappNumber: "6287777807592",
   phoneDisplay: "+62 877-7780-7592",
   defaultLocale: "ar" as const,
-  locales: ["ar", "en"] as const,
+  locales: ["ar", "en", "id"] as const,
   navLinks: [
     { id: "hero", href: "#hero", labelKey: "nav_home" },
     { id: "cars", href: "#cars", labelKey: "nav_cars" },
@@ -14,36 +18,85 @@ export const SITE_CONFIG = {
   ],
 };
 
+export function formatIdr(amount: number): string {
+  return `Rp ${amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}`;
+}
+
+export function convertIdrToUsd(
+  priceIdr: number,
+  idrToUsdRate: number = DEFAULT_IDR_TO_USD_RATE
+): number {
+  return Math.max(1, Math.round(priceIdr * idrToUsdRate));
+}
+
+export function formatUsd(
+  priceIdr: number,
+  idrToUsdRate: number = DEFAULT_IDR_TO_USD_RATE
+): string {
+  return `$${convertIdrToUsd(priceIdr, idrToUsdRate)}`;
+}
+
+export function formatPrice(
+  priceSar: number,
+  priceIdr: number,
+  locale: Locale,
+  idrToUsdRate: number = DEFAULT_IDR_TO_USD_RATE
+): string {
+  if (locale === "id") {
+    return formatIdr(priceIdr);
+  }
+  if (locale === "en") {
+    return formatUsd(priceIdr, idrToUsdRate);
+  }
+  return `${priceSar} ريال`;
+}
+
 export function createWhatsAppUrl(
   serviceName: string,
   priceSar: number | string,
-  locale: "ar" | "en" = "ar"
+  locale: Locale = "ar",
+  priceIdr?: number,
+  idrToUsdRate: number = DEFAULT_IDR_TO_USD_RATE
 ): string {
-  const message =
-    locale === "ar"
-      ? `السلام عليكم، أود الاستفسار عن ${serviceName} بسعر ${priceSar} ريال سعودي. هل يمكن تزويدي بالتفاصيل؟`
-      : `Hello, I would like to enquire about ${serviceName} at ${priceSar} SAR. Could you share the details?`;
+  let message: string;
+  if (locale === "ar") {
+    message = `السلام عليكم، أود الاستفسار عن ${serviceName} بسعر ${priceSar} ريال سعودي. هل يمكن تزويدي بالتفاصيل؟`;
+  } else if (locale === "id") {
+    const formattedPrice =
+      priceIdr !== undefined ? formatIdr(priceIdr) : `${priceSar} SAR`;
+    message = `Halo, saya ingin bertanya tentang ${serviceName} dengan harga ${formattedPrice}. Boleh minta info detailnya?`;
+  } else {
+    const formattedPrice =
+      priceIdr !== undefined
+        ? `${formatUsd(priceIdr, idrToUsdRate)} USD`
+        : `${priceSar} SAR`;
+    message = `Hello, I would like to enquire about ${serviceName} at ${formattedPrice}. Could you share the details?`;
+  }
 
   return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
-export function createGeneralWhatsAppUrl(locale: "ar" | "en" = "ar"): string {
+export function createGeneralWhatsAppUrl(locale: Locale = "ar"): string {
   const message =
     locale === "ar"
       ? "السلام عليكم، أود الاستفسار عن خدمات SYABAB Bali Tour & Travel. هل يمكن تزويدي بالتفاصيل؟"
-      : "Hello, I would like to enquire about SYABAB Bali Tour & Travel services. Could you share the details?";
+      : locale === "id"
+        ? "Halo, saya ingin bertanya tentang layanan SYABAB Bali Tour & Travel. Boleh minta info detailnya?"
+        : "Hello, I would like to enquire about SYABAB Bali Tour & Travel services. Could you share the details?";
 
   return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
 export function createTourWhatsAppUrl(
   areaName: string,
-  locale: "ar" | "en" = "ar"
+  locale: Locale = "ar"
 ): string {
   const message =
     locale === "ar"
       ? `السلام عليكم، أود الاستفسار عن مسار ${areaName} في بالي وتنسيق السيارة المناسبة. هل يمكن تزويدي بالتفاصيل؟`
-      : `Hello, I would like to enquire about the ${areaName} tour route in Bali and arrange a suitable car. Could you share the details?`;
+      : locale === "id"
+        ? `Halo, saya ingin bertanya tentang rute ${areaName} di Bali dan rekomendasi mobil yang sesuai. Boleh minta info detailnya?`
+        : `Hello, I would like to enquire about the ${areaName} tour route in Bali and arrange a suitable car. Could you share the details?`;
 
   return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }

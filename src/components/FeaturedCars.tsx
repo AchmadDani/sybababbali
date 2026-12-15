@@ -4,7 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { useLocale } from "@/context/LocaleContext";
 import { CARS_DATA, CarItem } from "@/data/cars";
-import { createWhatsAppUrl } from "@/config/site";
+import { createWhatsAppUrl, Locale } from "@/config/site";
 
 interface MediaItem {
   type: "image" | "video";
@@ -23,7 +23,9 @@ function getCarMediaItems(car: CarItem): MediaItem[] {
 
 interface CarCardProps {
   car: CarItem;
-  locale: "ar" | "en";
+  locale: Locale;
+  idrToUsdRate: number;
+  formatCurrency: (priceSar: number, priceIdr: number) => string;
   t: (key: string) => string;
   featuredWide?: boolean;
   onOpenDetail: (car: CarItem) => void;
@@ -32,13 +34,27 @@ interface CarCardProps {
 function CarCard({
   car,
   locale,
+  idrToUsdRate,
+  formatCurrency,
   t,
   featuredWide = false,
   onOpenDetail,
 }: CarCardProps) {
   const displayName = locale === "ar" ? car.nameAr : car.name;
-  const description = locale === "ar" ? car.descriptionAr : car.descriptionEn;
-  const waUrl = createWhatsAppUrl(displayName, car.priceSar, locale);
+  const description =
+    locale === "ar"
+      ? car.descriptionAr
+      : locale === "id"
+        ? car.descriptionId
+        : car.descriptionEn;
+  const waUrl = createWhatsAppUrl(
+    displayName,
+    car.priceSar,
+    locale,
+    car.priceIdr,
+    idrToUsdRate
+  );
+  const priceLabel = formatCurrency(car.priceSar, car.priceIdr);
   const photoCount = car.gallery?.length ?? 1;
   const categoryLabel =
     car.category === "premium"
@@ -135,10 +151,7 @@ function CarCard({
 
             <div className="flex items-baseline gap-1.5">
               <span className="text-xl sm:text-2xl font-bold text-[#15262E] tabular-nums">
-                {car.priceSar}{" "}
-                <span className="text-sm font-semibold text-[#15262E]">
-                  {t("cars_sar")}
-                </span>
+                {priceLabel}
               </span>
               <span className="text-xs text-[#5E6B73]">
                 / {t("cars_per_day")}
@@ -217,7 +230,7 @@ function CarCard({
 }
 
 export function FeaturedCars() {
-  const { locale, dir, t } = useLocale();
+  const { locale, dir, idrToUsdRate, t, formatCurrency } = useLocale();
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [galleryCar, setGalleryCar] = useState<CarItem | null>(null);
   const [activeMediaIndex, setActiveMediaIndex] = useState<number>(0);
@@ -285,7 +298,7 @@ export function FeaturedCars() {
             {t("cars_title_1")}{" "}
             <span
               className={
-                locale === "en"
+                locale !== "ar"
                   ? "font-accent italic font-normal text-[#15262E]"
                   : "font-bold text-[#15262E]"
               }
@@ -418,6 +431,8 @@ export function FeaturedCars() {
                 key={car.id}
                 car={car}
                 locale={locale}
+                idrToUsdRate={idrToUsdRate}
+                formatCurrency={formatCurrency}
                 t={t}
                 featuredWide={isTrailingOrphan}
                 onOpenDetail={openGallery}
@@ -447,8 +462,8 @@ export function FeaturedCars() {
                   {locale === "ar" ? galleryCar.nameAr : galleryCar.name}
                 </h3>
                 <p className="text-xs sm:text-sm text-[#5E6B73] tabular-nums">
-                  {galleryCar.priceSar} {t("cars_sar")} / {t("cars_per_day")} ·{" "}
-                  {galleryCar.capacity} {t("cars_seats")}
+                  {formatCurrency(galleryCar.priceSar, galleryCar.priceIdr)} /{" "}
+                  {t("cars_per_day")} · {galleryCar.capacity} {t("cars_seats")}
                 </p>
               </div>
               <button
@@ -551,7 +566,9 @@ export function FeaturedCars() {
                 <p className="text-sm text-[#15262E]/90 leading-relaxed">
                   {locale === "ar"
                     ? galleryCar.descriptionAr
-                    : galleryCar.descriptionEn}
+                    : locale === "id"
+                      ? galleryCar.descriptionId
+                      : galleryCar.descriptionEn}
                 </p>
                 <div className="flex flex-wrap items-center gap-2 text-xs text-[#5E6B73] font-medium">
                   <span className="bg-white border border-[#E6E2DA] px-3 py-1 rounded-full">
@@ -615,7 +632,9 @@ export function FeaturedCars() {
                   href={createWhatsAppUrl(
                     locale === "ar" ? galleryCar.nameAr : galleryCar.name,
                     galleryCar.priceSar,
-                    locale
+                    locale,
+                    galleryCar.priceIdr,
+                    idrToUsdRate
                   )}
                   target="_blank"
                   rel="noopener noreferrer"

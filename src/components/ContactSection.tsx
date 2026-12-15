@@ -16,7 +16,7 @@ export function ContactSection() {
             {t("contact_title_1")}{" "}
             <span
               className={
-                locale === "en"
+                locale !== "ar"
                   ? "font-accent italic font-normal text-[#15262E]"
                   : "font-bold text-[#15262E]"
               }

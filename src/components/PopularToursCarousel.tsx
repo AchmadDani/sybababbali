@@ -6,7 +6,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { POPULAR_TOURS, PopularTourItem } from "@/data/popularTours";
 
 export function PopularToursCarousel() {
-  const { locale, dir, t } = useLocale();
+  const { locale, dir, t, formatCurrency } = useLocale();
   const [activeIndex, setActiveIndex] = useState(2);
 
   const total = POPULAR_TOURS.length;
@@ -44,7 +44,7 @@ export function PopularToursCarousel() {
           {t("section_popular_tours_1")}{" "}
           <span
             className={
-              locale === "en"
+              locale !== "ar"
                 ? "font-accent italic font-normal text-[#15262E]"
                 : "font-bold text-[#15262E]"
             }
@@ -97,16 +97,41 @@ export function PopularToursCarousel() {
               zIndex = 0;
             }
 
-            const title = locale === "ar" ? item.titleAr : item.titleEn;
-            const category = locale === "ar" ? item.categoryAr : item.categoryEn;
-            const duration = locale === "ar" ? item.durationAr : item.durationEn;
-            const capacity = locale === "ar" ? item.capacityAr : item.capacityEn;
+            const title =
+              locale === "ar"
+                ? item.titleAr
+                : locale === "id"
+                  ? item.titleId
+                  : item.titleEn;
+            const category =
+              locale === "ar"
+                ? item.categoryAr
+                : locale === "id"
+                  ? item.categoryId
+                  : item.categoryEn;
+            const duration =
+              locale === "ar"
+                ? item.durationAr
+                : locale === "id"
+                  ? item.durationId
+                  : item.durationEn;
+            const capacity =
+              locale === "ar"
+                ? item.capacityAr
+                : locale === "id"
+                  ? item.capacityId
+                  : item.capacityEn;
             const topBadge =
-              item.priceSar !== undefined
-                ? `${t("carousel_from_sar")} ${item.priceSar} ${t("cars_sar")}`
+              item.priceSar !== undefined && item.priceIdr !== undefined
+                ? `${t("carousel_from_sar")} ${formatCurrency(
+                    item.priceSar,
+                    item.priceIdr
+                  )}`
                 : locale === "ar"
                   ? item.badgeAr
-                  : item.badgeEn;
+                  : locale === "id"
+                    ? item.badgeId
+                    : item.badgeEn;
 
             return (
               <div

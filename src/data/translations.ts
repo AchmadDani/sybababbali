@@ -1,4 +1,4 @@
-export type Locale = "ar" | "en";
+export type Locale = "ar" | "en" | "id";
 
 export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
   ar: {
@@ -383,7 +383,7 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     promo_text_1:
       "Whether you are heading north to the water temples and rice terraces of Bedugul or south to the beaches of Nusa Dua and Uluwatu, your private driver takes care of the road.",
     promo_text_2:
-      "Combine your daily car hire with river rafting, quad biking, or water sports at clear SAR rates. Send us your dates and passenger count to confirm your plans.",
+      "Combine your daily car hire with river rafting, quad biking, or water sports at clear, transparent rates. Send us your dates and passenger count to confirm your plans.",
     promo_cta: "Consult via WhatsApp",
 
     // About Us (Footer Area)
@@ -393,7 +393,7 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     about_description_1:
       "SYABAB Bali Tour & Travel organizes private car rentals and outdoor activity bookings across Bali. We work directly with local operators for river rafting, ATV tracks, and water sports.",
     about_description_2:
-      "All vehicle rentals include a private driver, fuel, and standard daily hours with clear SAR pricing. We answer your questions directly on WhatsApp to help you plan your itinerary before you arrive.",
+      "All vehicle rentals include a private driver, fuel, and standard daily hours with transparent pricing. We answer your questions directly on WhatsApp to help you plan your itinerary before you arrive.",
     about_map_placeholder:
       "SYABAB Bali operations office location in Bali. Exact Google Maps pin available via WhatsApp inquiry.",
 
@@ -410,5 +410,210 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     footer_quick_links: "Quick Navigation",
     footer_services: "Our Services",
     footer_rights: "All rights reserved. SYABAB Bali Tour & Travel.",
+  },
+  id: {
+    // Navigation
+    nav_home: "Beranda",
+    nav_cars: "Sewa Mobil",
+    nav_activities: "Aktivitas",
+    nav_tours: "Rute Tour",
+    nav_about: "Tentang Kami",
+    nav_contact: "Kontak",
+    nav_cta_wa: "WhatsApp",
+
+    // Hero Section
+    hero_headline_1: "Perjalanan Bali,",
+    hero_headline_accent: "Sesuai Gaya Anda.",
+    hero_headline_2: "Mobil Privat & Petualangan Pulau.",
+    hero_subheadline:
+      "Jelajahi Bali dengan kendaraan privat yang nyaman, destinasi indah, dan aktivitas seru. Dari wisata keluarga santai hingga petualangan alam, nikmati setiap momen di Bali.",
+    hero_cta_pill: "Lihat Layanan Kami",
+    hero_cta_wa_subtle: "Chat via WhatsApp",
+
+    // Section 1: Vehicle Rental
+    label_fleet: "SEWA KENDARAAN",
+    cars_title: "Pilihan Mobil Tepat untuk Setiap Perjalanan.",
+    cars_title_1: "Pilihan Mobil Tepat untuk",
+    cars_title_accent: "Setiap Perjalanan.",
+    cars_subtitle:
+      "Pilih dari mobil keluarga yang nyaman, minibus rombongan yang lega, hingga kendaraan VIP mewah untuk perjalanan Anda di Bali.",
+    cars_filter_all: "Semua Mobil",
+    cars_filter_family: "Mobil Keluarga",
+    cars_filter_van: "Van & Minibus",
+    cars_filter_premium: "VIP Luxury",
+    cars_duration_note: "Durasi pemakaian: 8 sampai 10 jam per hari",
+    cars_included_note: "Harga sudah termasuk: mobil, supir, dan BBM",
+    cars_overtime_note:
+      "Biaya overtime: 10% dari harga sewa mobil harian per jam tambahan.",
+    cars_spec_duration_label: "Durasi",
+    cars_spec_duration_val: "8–10 Jam / Hari",
+    cars_spec_included_label: "Sudah Termasuk",
+    cars_spec_included_val: "Mobil, Supir Privat & BBM",
+    cars_spec_overtime_label: "Overtime",
+    cars_spec_overtime_val: "10% / Jam Tambahan",
+    cars_passengers: "penumpang",
+    cars_sar: "Rp",
+    cars_book_now: "Pesan Sekarang",
+    cars_per_day: "Hari",
+    cars_seats: "Penumpang",
+    cars_chauffeur_fuel: "Termasuk Supir & BBM",
+    cars_duration_short: "8–10 Jam",
+    cars_top_rated: "Pilihan Favorit",
+    cars_overtime_short: "Overtime 10%/jam",
+    cars_book_wa: "Tanya via WhatsApp",
+    cars_cta_fleet: "Lihat Armada Kami",
+    cars_photos_count: "Foto",
+    cars_video_badge: "Video",
+    cars_open_gallery: "Foto & Video",
+    cars_close_gallery: "Tutup galeri",
+    cars_prev_media: "Sebelumnya",
+    cars_next_media: "Berikutnya",
+    cars_video_label: "Video Kabin",
+    cars_view_details: "Lihat Detail",
+    cars_badge_family: "MPV Keluarga",
+    cars_badge_van: "Van Wisata",
+    cars_badge_premium: "VIP Luxury",
+
+    // Section 2: Tourism Activities
+    label_activities: "AKTIVITAS WISATA",
+    activities_title: "Waktunya Berpetualang.",
+    activities_title_1: "Waktunya",
+    activities_title_accent: "Berpetualang.",
+    activities_subtitle:
+      "Nikmati serunya arung jeram sungai Bali, jalur ATV hutan, dan permainan air di Tanjung Benoa sesuai rencana liburan Anda.",
+    activities_tab_rafting: "Rafting & Flying Fox",
+    activities_tab_atv: "ATV Adventure",
+    activities_tab_watersport: "Water Sports",
+    badge_rafting: "Rafting",
+    badge_flying_fox: "Flying Fox",
+    activities_per_person: "orang",
+    activities_book_now: "Pesan Sekarang",
+    watersport_title: "Water Sports: Tanjung Benoa",
+    watersport_note: "Paket sudah termasuk pelampung, peralatan, dan pemandu",
+    watersport_filter_all: "Semua Paket",
+    watersport_rides_unit: "Permainan",
+    package_prefix: "Paket",
+    activity_rafting_title: "BMW River Rafting",
+    activity_flying_fox_title: "Flying Fox Zipline",
+    activity_atv_single_15_title: "ATV Single: 1,5 Jam",
+    activity_atv_single_1_title: "ATV Single: 1 Jam",
+    activity_atv_tandem_15_title: "ATV Tandem: 1,5 Jam",
+    activity_atv_tandem_1_title: "ATV Tandem: 1 Jam",
+    inc_private_boat: "Private Boat",
+    inc_2_hours: "Perjalanan 2 Jam",
+    inc_meal_drink: "Makan & Minum",
+    inc_towel: "Handuk",
+    inc_safety_gear: "Perlengkapan Keamanan",
+    inc_instructor: "Instruktur Berpengalaman",
+    inc_single_bike: "1 Motor 1 Orang",
+    inc_tandem_bike: "1 Motor 2 Orang",
+    inc_boots: "Sepatu Boot",
+    tier_min_2: "Min. 2 orang",
+    tier_group_3_6: "Grup 3–6 orang",
+    tier_per_person: "Per orang",
+    tier_tandem_group_raw: "Grup 2–6 orang",
+    activities_cta_explore: "Lihat Aktivitas",
+
+    // Section 3: Why Choose SYABAB
+    label_about_syabab: "KENAPA MEMILIH SYABAB",
+    why_choose_title: "Liburan Bali Lebih Praktis.",
+    why_choose_desc:
+      "Pilihan kendaraan untuk berbagai ukuran rombongan dengan harga sudah termasuk supir dan BBM. Hubungi kami langsung untuk mengatur rencana perjalanan Anda.",
+    about_split_text:
+      "Pilihan kendaraan untuk berbagai ukuran rombongan dengan harga sudah termasuk supir dan BBM. Hubungi kami langsung untuk mengatur rencana perjalanan Anda.",
+    bento_card1_title: "Liburan Bali Lebih Praktis.",
+    bento_card1_desc:
+      "Pilihan kendaraan untuk berbagai ukuran rombongan dengan harga sudah termasuk supir dan BBM. Hubungi kami langsung untuk mengatur rencana perjalanan Anda.",
+    bento_card1_check1: "Harga sewa mobil sudah termasuk supir privat dan BBM",
+    bento_card1_check2: "Pemakaian 8–10 jam per hari dengan aturan overtime jelas",
+    bento_card1_check3: "Kendaraan bersih ber-AC untuk 5 hingga 15 penumpang",
+    bento_card1_cta: "Chat via WhatsApp",
+    bento_card2_badge: "Layanan Harian",
+    bento_card2_title: "Transportasi Privat & Aktivitas Wisata Bali",
+    bento_card3_title: "7 Pilihan Mobil & 12+ Paket Aktivitas",
+    bento_card3_sub: "Dari MPV keluarga hingga van wisata dan water sports Tanjung Benoa",
+    bento_stat_adventure: "Rafting, ATV & Water Sports",
+    bento_stat_family: "MPV Keluarga (Avanza, Innova)",
+    bento_stat_luxury: "Van & VIP (Hiace, Alphard)",
+
+    // Stat Row
+    stat_val_1: "8–10 Jam",
+    stat_label_1: "Durasi Sewa Harian",
+    stat_val_2: "15 Kursi",
+    stat_label_2: "Kapasitas Grup Maksimal",
+    stat_val_3: "7 Model",
+    stat_label_3: "Pilihan Mobil Terawat",
+    stat_val_4: "100%",
+    stat_label_4: "Termasuk Supir & BBM",
+
+    // Featured Highlights / Popular Tours
+    label_your_journey: "LAYANAN UNGGULAN",
+    section_popular_tours_1: "Pilihan Populer",
+    section_popular_tours_accent: "Sewa Mobil",
+    section_popular_tours_2: "& Aktivitas Bali",
+    carousel_view_more: "Lihat Semua Mobil",
+    carousel_from_sar: "Mulai",
+    carousel_explore_btn: "Lihat",
+
+    // Tour Routes by Region
+    tours_title_1: "Rute Tour Bali",
+    tours_title_accent: "per Wilayah.",
+    tours_subtitle:
+      "Jelajahi rekomendasi destinasi di lima wilayah Bali untuk perjalanan harian 8–10 jam bersama supir pribadi Anda.",
+    tours_stops_label: "Rekomendasi Tempat",
+    tours_itinerary_heading: "Daftar Destinasi di Wilayah Ini",
+    tours_daily_limit_label: "Maks. 5 tempat / hari",
+    tours_daily_limit_note:
+      "Untuk 1 hari tour (8–10 jam), maksimal sekitar 5 tempat yang dapat dikunjungi karena waktu yang terbatas tidak memungkinkan mengunjungi semuanya.",
+    tours_car_note: "Bisa digabung dengan pilihan mobil harian (8–10 jam, termasuk supir & BBM)",
+    tours_view_cars: "Lihat Mobil",
+    tours_view_price: "Cek Harga",
+    tours_cta_wa: "Tanya Rute Ini via WhatsApp",
+
+    // Testimonials / Customer Stories
+    label_testimonials: "MOMEN TAMU",
+    section_testi_1: "Momen Nyata Bersama",
+    section_testi_accent: "Tamu Kami.",
+    section_testi_sub:
+      "Dokumentasi perjalanan keluarga dan wisatawan yang menjelajahi Bali dengan nyaman bersama tim SYABAB Bali.",
+    story_badge: "Momen Tamu",
+    story_view_photo: "Lihat Foto",
+    story_close: "Tutup",
+
+    // Editorial Promo
+    promo_badge: "TOUR HARIAN PRIVAT",
+    promo_title: "Susun Jadwal Liburan Bali Bersama Kami",
+    promo_title_1: "Susun Jadwal",
+    promo_title_accent: "Liburan Bali.",
+    promo_text_1:
+      "Baik menjelajahi danau dan pegunungan Bedugul di utara maupun pantai Nusa Dua dan Kuta di selatan, supir pribadi kami siap mengantar perjalanan Anda.",
+    promo_text_2:
+      "Gabungkan sewa mobil harian dengan paket rafting, ATV, atau water sports dengan harga transparan. Kirim tanggal dan jumlah peserta Anda untuk konfirmasi.",
+    promo_cta: "Konsultasi via WhatsApp",
+
+    // About Us
+    about_title: "Tentang SYABAB Bali",
+    about_title_1: "Tentang",
+    about_title_accent: "SYABAB Bali.",
+    about_description_1:
+      "SYABAB Bali Tour & Travel menyediakan layanan sewa mobil privat dengan supir serta koordinasi aktivitas wisata di Bali. Kami bekerja sama langsung dengan operator lokal untuk rafting, ATV, dan water sports.",
+    about_description_2:
+      "Setiap harga sewa kendaraan sudah termasuk supir pribadi, BBM, dan durasi pemakaian harian yang transparan. Hubungi kami langsung di WhatsApp untuk menyusun rencana liburan Anda sebelum tiba di Bali.",
+    about_map_placeholder:
+      "Lokasi operasional SYABAB Bali di Pulau Bali. Titik Google Maps resmi tersedia melalui konfirmasi WhatsApp.",
+
+    // Contact
+    contact_title: "Hubungi Kami Langsung di WhatsApp",
+    contact_title_1: "Hubungi Kami Langsung",
+    contact_title_accent: "di WhatsApp.",
+    contact_subtitle:
+      "Kirimkan tanggal perjalanan, jumlah penumpang, dan mobil atau aktivitas yang diinginkan. Tim kami akan segera mengonfirmasi ketersediaan dan harga.",
+    contact_phone_label: "Nomor WhatsApp:",
+    contact_wa_cta: "Mulai Chat WhatsApp Sekarang",
+
+    // Footer
+    footer_quick_links: "Navigasi Cepat",
+    footer_services: "Layanan Kami",
+    footer_rights: "Hak cipta dilindungi. SYABAB Bali Tour & Travel.",
   },
 };

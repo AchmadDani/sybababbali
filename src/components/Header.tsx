@@ -4,10 +4,10 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale } from "@/context/LocaleContext";
-import { SITE_CONFIG } from "@/config/site";
+import { SITE_CONFIG, Locale } from "@/config/site";
 
 export function Header() {
-  const { locale, toggleLocale, t } = useLocale();
+  const { locale, setLocale, t } = useLocale();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -68,19 +68,46 @@ export function Header() {
           ))}
         </nav>
 
-        {/* Actions: Language Switcher */}
+        {/* Actions: 3-Language Switcher (AR / EN / ID) */}
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={toggleLocale}
-            className={`px-3 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-colors cursor-pointer border ${scrolled
-                ? "border-[#E6E2DA] text-[#15262E] hover:border-[#15262E]"
-                : "border-white/40 text-white hover:border-white bg-black/20"
-              }`}
-            aria-label={locale === "ar" ? "Switch to English" : "التبديل إلى العربية"}
+          <div
+            role="group"
+            aria-label="Language selector"
+            className={`inline-flex items-center rounded-full p-0.5 border text-xs font-semibold ${
+              scrolled
+                ? "border-[#E6E2DA] bg-[#FAF7F2]"
+                : "border-white/35 bg-black/25 backdrop-blur-xs"
+            }`}
           >
-            {locale === "ar" ? "EN" : "العربية"}
-          </button>
+            {(
+              [
+                { code: "ar" as Locale, label: "العربية" },
+                { code: "en" as Locale, label: "EN" },
+                { code: "id" as Locale, label: "ID" },
+              ] as const
+            ).map((opt) => {
+              const isActive = locale === opt.code;
+              return (
+                <button
+                  key={opt.code}
+                  type="button"
+                  onClick={() => setLocale(opt.code)}
+                  aria-pressed={isActive}
+                  className={`px-2.5 py-1 rounded-full transition-colors cursor-pointer ${
+                    isActive
+                      ? scrolled
+                        ? "bg-[#15262E] text-white"
+                        : "bg-white text-[#15262E]"
+                      : scrolled
+                        ? "text-[#15262E]/75 hover:text-[#15262E]"
+                        : "text-white/85 hover:text-white"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
 
           {/* Mobile Menu Button */}
           <button
