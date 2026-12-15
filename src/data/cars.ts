@@ -70,6 +70,12 @@ export const CARS_DATA: CarItem[] = [
     priceSar: 325,
     priceIdr: 1300000,
     image: "/images/cars/hiace-commuter.webp",
+    gallery: [
+      "/images/cars/hiace-commuter.webp",
+      "/images/cars/details/hiace-commuter-1.webp",
+      "/images/cars/details/hiace-commuter-2.webp",
+      "/images/cars/details/hiace-commuter-3.webp",
+    ],
     descriptionEn:
       "Spacious 15-passenger touring van engineered for group excursions, corporate delegations, and abundant luggage capacity.",
     descriptionAr:
@@ -89,11 +95,8 @@ export const CARS_DATA: CarItem[] = [
     gallery: [
       "/images/cars/hiace-premio.webp",
       "/images/cars/hiace-premio-side.webp",
-      "/images/cars/details/hiace-premio-1.webp",
-      "/images/cars/details/hiace-premio-2.webp",
-      "/images/cars/details/hiace-premio-3.webp",
-      "/images/cars/details/hiace-premio-4.webp",
-      "/images/cars/details/hiace-premio-5.webp",
+      "/images/cars/details/hiace-premio-new1.webp",
+      "/images/cars/details/hiace-premio-new2.webp",
     ],
     descriptionEn:
       "Next-generation modern touring van with wide panoramic view, refined ride quality, and maximum legroom.",

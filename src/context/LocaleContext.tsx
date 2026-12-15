@@ -4,13 +4,14 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import { Locale, TRANSLATIONS } from "@/data/translations";
 import { DEFAULT_IDR_TO_USD_RATE, formatPrice } from "@/config/site";
 
-const SESSION_RATE_KEY = "syabab_idr_to_usd_v2";
+const SESSION_RATE_KEY = "syabab_exchange_rates_v3";
 const SESSION_TTL_MS = 6 * 60 * 60 * 1000;
 
 interface LocaleContextType {
   locale: Locale;
   dir: "rtl" | "ltr";
   idrToUsdRate: number;
+  idrToSarRate: number | null;
   toggleLocale: () => void;
   setLocale: (locale: Locale) => void;
   t: (key: string) => string;
@@ -24,6 +25,7 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   const [idrToUsdRate, setIdrToUsdRate] = useState<number>(
     DEFAULT_IDR_TO_USD_RATE
   );
+  const [idrToSarRate, setIdrToSarRate] = useState<number | null>(null);
 
   const dir = locale === "ar" ? "rtl" : "ltr";
 
@@ -39,16 +41,26 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
       try {
         const cached = sessionStorage.getItem(SESSION_RATE_KEY);
         if (cached) {
-          const parsed = JSON.parse(cached) as { rate?: number; ts?: number };
+          const parsed = JSON.parse(cached) as {
+            idrToUsd?: number;
+            idrToSar?: number;
+            ts?: number;
+          };
           if (
-            typeof parsed.rate === "number" &&
-            parsed.rate > 0 &&
+            typeof parsed.idrToUsd === "number" &&
+            parsed.idrToUsd > 0 &&
+            typeof parsed.idrToSar === "number" &&
+            parsed.idrToSar > 0 &&
             typeof parsed.ts === "number" &&
             Date.now() - parsed.ts < SESSION_TTL_MS
           ) {
-            const cachedRate = parsed.rate;
+            const cachedUsd = parsed.idrToUsd;
+            const cachedSar = parsed.idrToSar;
             await Promise.resolve();
-            if (active) setIdrToUsdRate(cachedRate);
+            if (active) {
+              setIdrToUsdRate(cachedUsd);
+              setIdrToSarRate(cachedSar);
+            }
             return;
           }
         }
@@ -59,25 +71,42 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
       try {
         const res = await fetch("/api/exchange-rate");
         if (!res.ok) return;
-        const data = (await res.json()) as { idrToUsd?: number };
-        if (
-          !active ||
-          typeof data.idrToUsd !== "number" ||
-          data.idrToUsd <= 0
-        ) {
-          return;
+        const data = (await res.json()) as {
+          idrToUsd?: number;
+          idrToSar?: number | null;
+        };
+        if (!active) return;
+
+        const validUsd =
+          typeof data.idrToUsd === "number" && data.idrToUsd > 0
+            ? data.idrToUsd
+            : null;
+        const validSar =
+          typeof data.idrToSar === "number" && data.idrToSar > 0
+            ? data.idrToSar
+            : null;
+
+        if (validUsd !== null) {
+          setIdrToUsdRate(validUsd);
         }
-        setIdrToUsdRate(data.idrToUsd);
-        try {
-          sessionStorage.setItem(
-            SESSION_RATE_KEY,
-            JSON.stringify({ rate: data.idrToUsd, ts: Date.now() })
-          );
-        } catch {
-          // Ignore storage write errors.
+        setIdrToSarRate(validSar);
+
+        if (validUsd !== null && validSar !== null) {
+          try {
+            sessionStorage.setItem(
+              SESSION_RATE_KEY,
+              JSON.stringify({
+                idrToUsd: validUsd,
+                idrToSar: validSar,
+                ts: Date.now(),
+              })
+            );
+          } catch {
+            // Ignore storage write errors.
+          }
         }
       } catch {
-        // Keep fallback rate silently.
+        // Keep USD fallback rate and null SAR rate (uses static SAR prices).
       }
     }
 
@@ -107,9 +136,9 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
 
   const formatCurrency = useCallback(
     (priceSar: number, priceIdr: number): string => {
-      return formatPrice(priceSar, priceIdr, locale, idrToUsdRate);
+      return formatPrice(priceSar, priceIdr, locale, idrToUsdRate, idrToSarRate);
     },
-    [locale, idrToUsdRate]
+    [locale, idrToUsdRate, idrToSarRate]
   );
 
   return (
@@ -118,6 +147,7 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
         locale,
         dir,
         idrToUsdRate,
+        idrToSarRate,
         toggleLocale,
         setLocale,
         t,

@@ -36,17 +36,28 @@ export function formatUsd(
   return `$${convertIdrToUsd(priceIdr, idrToUsdRate)}`;
 }
 
+export function convertIdrToSar(
+  priceIdr: number,
+  idrToSarRate: number
+): number {
+  return Math.max(1, Math.round(priceIdr * idrToSarRate));
+}
+
 export function formatPrice(
   priceSar: number,
   priceIdr: number,
   locale: Locale,
-  idrToUsdRate: number = DEFAULT_IDR_TO_USD_RATE
+  idrToUsdRate: number = DEFAULT_IDR_TO_USD_RATE,
+  idrToSarRate?: number | null
 ): string {
   if (locale === "id") {
     return formatIdr(priceIdr);
   }
   if (locale === "en") {
     return formatUsd(priceIdr, idrToUsdRate);
+  }
+  if (typeof idrToSarRate === "number" && idrToSarRate > 0 && priceIdr > 0) {
+    return `${convertIdrToSar(priceIdr, idrToSarRate)} ريال`;
   }
   return `${priceSar} ريال`;
 }
@@ -56,11 +67,19 @@ export function createWhatsAppUrl(
   priceSar: number | string,
   locale: Locale = "ar",
   priceIdr?: number,
-  idrToUsdRate: number = DEFAULT_IDR_TO_USD_RATE
+  idrToUsdRate: number = DEFAULT_IDR_TO_USD_RATE,
+  idrToSarRate?: number | null
 ): string {
   let message: string;
   if (locale === "ar") {
-    message = `السلام عليكم، أود الاستفسار عن ${serviceName} بسعر ${priceSar} ريال سعودي. هل يمكن تزويدي بالتفاصيل؟`;
+    const resolvedSar =
+      priceIdr !== undefined &&
+      priceIdr > 0 &&
+      typeof idrToSarRate === "number" &&
+      idrToSarRate > 0
+        ? convertIdrToSar(priceIdr, idrToSarRate)
+        : priceSar;
+    message = `السلام عليكم، أود الاستفسار عن ${serviceName} بسعر ${resolvedSar} ريال سعودي. هل يمكن تزويدي بالتفاصيل؟`;
   } else if (locale === "id") {
     const formattedPrice =
       priceIdr !== undefined ? formatIdr(priceIdr) : `${priceSar} SAR`;

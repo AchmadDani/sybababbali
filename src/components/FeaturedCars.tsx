@@ -25,6 +25,7 @@ interface CarCardProps {
   car: CarItem;
   locale: Locale;
   idrToUsdRate: number;
+  idrToSarRate: number | null;
   formatCurrency: (priceSar: number, priceIdr: number) => string;
   t: (key: string) => string;
   featuredWide?: boolean;
@@ -35,6 +36,7 @@ function CarCard({
   car,
   locale,
   idrToUsdRate,
+  idrToSarRate,
   formatCurrency,
   t,
   featuredWide = false,
@@ -52,7 +54,8 @@ function CarCard({
     car.priceSar,
     locale,
     car.priceIdr,
-    idrToUsdRate
+    idrToUsdRate,
+    idrToSarRate
   );
   const priceLabel = formatCurrency(car.priceSar, car.priceIdr);
   const photoCount = car.gallery?.length ?? 1;
@@ -230,7 +233,8 @@ function CarCard({
 }
 
 export function FeaturedCars() {
-  const { locale, dir, idrToUsdRate, t, formatCurrency } = useLocale();
+  const { locale, dir, idrToUsdRate, idrToSarRate, t, formatCurrency } =
+    useLocale();
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [galleryCar, setGalleryCar] = useState<CarItem | null>(null);
   const [activeMediaIndex, setActiveMediaIndex] = useState<number>(0);
@@ -432,6 +436,7 @@ export function FeaturedCars() {
                 car={car}
                 locale={locale}
                 idrToUsdRate={idrToUsdRate}
+                idrToSarRate={idrToSarRate}
                 formatCurrency={formatCurrency}
                 t={t}
                 featuredWide={isTrailingOrphan}
@@ -634,7 +639,8 @@ export function FeaturedCars() {
                     galleryCar.priceSar,
                     locale,
                     galleryCar.priceIdr,
-                    idrToUsdRate
+                    idrToUsdRate,
+                    idrToSarRate
                   )}
                   target="_blank"
                   rel="noopener noreferrer"

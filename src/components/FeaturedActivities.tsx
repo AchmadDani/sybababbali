@@ -15,6 +15,7 @@ interface ActivityPricingCardProps {
   act: ActivityItem;
   locale: Locale;
   idrToUsdRate: number;
+  idrToSarRate: number | null;
   formatCurrency: (priceSar: number, priceIdr: number) => string;
   t: (key: string) => string;
   variant: "wide" | "compact";
@@ -25,6 +26,7 @@ function ActivityPricingCard({
   act,
   locale,
   idrToUsdRate,
+  idrToSarRate,
   formatCurrency,
   t,
   variant,
@@ -64,7 +66,8 @@ function ActivityPricingCard({
     selectedPrice,
     locale,
     selectedPriceIdr,
-    idrToUsdRate
+    idrToUsdRate,
+    idrToSarRate
   );
   const headlinePriceText = hasMultipleTiers
     ? formatCurrency(lowestTier.priceSar, lowestTier.priceIdr)
@@ -256,7 +259,7 @@ function ActivityPricingCard({
 }
 
 export function FeaturedActivities() {
-  const { locale, idrToUsdRate, t, formatCurrency } = useLocale();
+  const { locale, idrToUsdRate, idrToSarRate, t, formatCurrency } = useLocale();
   const [activeWsPrice, setActiveWsPrice] = useState<number | "all">("all");
 
   const raftingActivities = ACTIVITIES_DATA.filter(
@@ -328,6 +331,7 @@ export function FeaturedActivities() {
                 act={act}
                 locale={locale}
                 idrToUsdRate={idrToUsdRate}
+                idrToSarRate={idrToSarRate}
                 formatCurrency={formatCurrency}
                 t={t}
                 variant="wide"
@@ -356,6 +360,7 @@ export function FeaturedActivities() {
                 act={act}
                 locale={locale}
                 idrToUsdRate={idrToUsdRate}
+                idrToSarRate={idrToSarRate}
                 formatCurrency={formatCurrency}
                 t={t}
                 variant="compact"
@@ -500,7 +505,8 @@ export function FeaturedActivities() {
                 pkg.priceSar,
                 locale,
                 pkg.priceIdr,
-                idrToUsdRate
+                idrToUsdRate,
+                idrToSarRate
               );
 
               return (
