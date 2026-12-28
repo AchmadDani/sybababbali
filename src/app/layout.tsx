@@ -15,7 +15,9 @@ export const metadata: Metadata = {
     "Bali Car Rental SAR",
   ],
   icons: {
-    icon: "/logo.png",
+    icon: "/logo_icon_rounded.png",
+    shortcut: "/logo_icon_rounded.png",
+    apple: "/logo_icon_rounded.png",
   },
 };
 

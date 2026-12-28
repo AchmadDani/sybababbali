@@ -4,8 +4,11 @@ export const DEFAULT_IDR_TO_USD_RATE = 1 / 18000;
 
 export const SITE_CONFIG = {
   name: "SYABAB Bali Tour & Travel",
-  whatsappNumber: "6287777807592",
-  phoneDisplay: "+62 877-7780-7592",
+  whatsappNumber: "6281807771888",
+  phoneDisplay: "+62 818-0777-1888",
+  googleMapsUrl: "https://maps.app.goo.gl/BJD9LWdbRcNmQhT69?g_st=ic",
+  officeAddress:
+    "Perumahan Pondok Citra Residence, Jl. Gn. Sari / Jl. Pulau Galang, Pemogan - Denpasar Selatan, Bali",
   defaultLocale: "ar" as const,
   locales: ["ar", "en", "id"] as const,
   navLinks: [

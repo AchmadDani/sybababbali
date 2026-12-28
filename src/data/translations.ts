@@ -190,7 +190,8 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     about_description_2:
       "نقدم أسعاراً واضحة بالريال السعودي تشمل السيارة والسائق والوقود، دون تكاليف خفية، مع توفير سيارات نظيفة وسائقين متعاونين.",
     about_map_placeholder:
-      "مقر عمليات شباب بالي في جزيرة بالي. موقع الخريطة المباشر متاح للمعاينة والتأكيد عبر واتساب.",
+      "Perumahan Pondok Citra Residence، Jl. Gn. Sari / Jl. Pulau Galang، Pemogan - Denpasar Selatan، بالي",
+    about_map_cta: "افتح في خرائط جوجل",
 
     // Contact
     contact_title: "تواصل معنا مباشرة عبر واتساب",
@@ -395,7 +396,8 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     about_description_2:
       "All vehicle rentals include a private driver, fuel, and standard daily hours with transparent pricing. We answer your questions directly on WhatsApp to help you plan your itinerary before you arrive.",
     about_map_placeholder:
-      "SYABAB Bali operations office location in Bali. Exact Google Maps pin available via WhatsApp inquiry.",
+      "Perumahan Pondok Citra Residence, Jl. Gn. Sari / Jl. Pulau Galang, Pemogan - Denpasar Selatan, Bali",
+    about_map_cta: "Open in Google Maps",
 
     // Contact
     contact_title: "Contact Us Directly on WhatsApp",
@@ -600,7 +602,8 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     about_description_2:
       "Setiap harga sewa kendaraan sudah termasuk supir pribadi, BBM, dan durasi pemakaian harian yang transparan. Hubungi kami langsung di WhatsApp untuk menyusun rencana liburan Anda sebelum tiba di Bali.",
     about_map_placeholder:
-      "Lokasi operasional SYABAB Bali di Pulau Bali. Titik Google Maps resmi tersedia melalui konfirmasi WhatsApp.",
+      "Perumahan Pondok Citra Residence, Jl. Gn. Sari / Jl. Pulau Galang, Pemogan - Denpasar Selatan, Bali",
+    about_map_cta: "Buka di Google Maps",
 
     // Contact
     contact_title: "Hubungi Kami Langsung di WhatsApp",

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale } from "@/context/LocaleContext";
@@ -9,7 +9,9 @@ import { SITE_CONFIG, Locale } from "@/config/site";
 export function Header() {
   const { locale, setLocale, t } = useLocale();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const langMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,6 +20,39 @@ export function Header() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!langMenuOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        langMenuRef.current &&
+        !langMenuRef.current.contains(e.target as Node)
+      ) {
+        setLangMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLangMenuOpen(false);
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [langMenuOpen]);
+
+  const languageOptions: ReadonlyArray<{
+    code: Locale;
+    shortLabel: string;
+    label: string;
+  }> = [
+    { code: "ar", shortLabel: "AR", label: "العربية" },
+    { code: "en", shortLabel: "EN", label: "English" },
+    { code: "id", shortLabel: "ID", label: "Indonesia" },
+  ];
+  const currentLang =
+    languageOptions.find((opt) => opt.code === locale) ?? languageOptions[0];
 
   return (
     <header
@@ -68,45 +103,87 @@ export function Header() {
           ))}
         </nav>
 
-        {/* Actions: 3-Language Switcher (AR / EN / ID) */}
+        {/* Actions: 3-Language Dropdown Switcher (AR / EN / ID) */}
         <div className="flex items-center gap-3">
-          <div
-            role="group"
-            aria-label="Language selector"
-            className={`inline-flex items-center rounded-full p-0.5 border text-xs font-semibold ${
-              scrolled
-                ? "border-[#E6E2DA] bg-[#FAF7F2]"
-                : "border-white/35 bg-black/25 backdrop-blur-xs"
-            }`}
-          >
-            {(
-              [
-                { code: "ar" as Locale, label: "العربية" },
-                { code: "en" as Locale, label: "EN" },
-                { code: "id" as Locale, label: "ID" },
-              ] as const
-            ).map((opt) => {
-              const isActive = locale === opt.code;
-              return (
-                <button
-                  key={opt.code}
-                  type="button"
-                  onClick={() => setLocale(opt.code)}
-                  aria-pressed={isActive}
-                  className={`px-2.5 py-1 rounded-full transition-colors cursor-pointer ${
-                    isActive
-                      ? scrolled
-                        ? "bg-[#15262E] text-white"
-                        : "bg-white text-[#15262E]"
-                      : scrolled
-                        ? "text-[#15262E]/75 hover:text-[#15262E]"
-                        : "text-white/85 hover:text-white"
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              );
-            })}
+          <div ref={langMenuRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setLangMenuOpen((prev) => !prev)}
+              aria-label="Language selector"
+              aria-haspopup="listbox"
+              aria-expanded={langMenuOpen}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer ${
+                scrolled
+                  ? "border-[#E6E2DA] bg-[#FAF7F2] text-[#15262E] hover:border-[#C9963D]"
+                  : "border-white/35 bg-black/25 text-white backdrop-blur-xs hover:bg-black/40"
+              }`}
+            >
+              <svg
+                className="w-3.5 h-3.5 shrink-0 opacity-80"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="1.8"
+                  d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
+                />
+              </svg>
+              <span>{currentLang.label}</span>
+              <svg
+                className={`w-3.5 h-3.5 shrink-0 transition-transform duration-150 ${
+                  langMenuOpen ? "rotate-180" : ""
+                }`}
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </button>
+
+            {langMenuOpen && (
+              <div
+                role="listbox"
+                aria-label="Select language"
+                className="absolute end-0 mt-2 w-36 rounded-2xl bg-white border border-[#E6E2DA] shadow-lg py-1.5 z-50 text-[#15262E]"
+              >
+                {languageOptions.map((opt) => {
+                  const isActive = locale === opt.code;
+                  return (
+                    <button
+                      key={opt.code}
+                      type="button"
+                      role="option"
+                      aria-selected={isActive}
+                      onClick={() => {
+                        setLocale(opt.code);
+                        setLangMenuOpen(false);
+                      }}
+                      className={`w-full px-3.5 py-2 text-xs font-medium flex items-center justify-between transition-colors cursor-pointer ${
+                        isActive
+                          ? "bg-[#FAF7F2] text-[#15262E] font-bold"
+                          : "text-[#5E6B73] hover:bg-[#FAF7F2]/60 hover:text-[#15262E]"
+                      }`}
+                    >
+                      <span>{opt.label}</span>
+                      <span className="text-[10px] uppercase tracking-wider text-[#C9963D] font-bold">
+                        {opt.shortLabel}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {/* Mobile Menu Button */}
